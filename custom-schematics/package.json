@@ -13,8 +13,8 @@
     "license": "MIT",
     "schematics": "./src/collection.json",
     "dependencies": {
-        "@angular-devkit/core": "^19.2.26",
-        "@angular-devkit/schematics": "^19.2.26",
+        "@angular-devkit/core": "^20.0.0",
+        "@angular-devkit/schematics": "^20.0.00",
         "typescript": "~5.8.0"
     },
     "devDependencies": {

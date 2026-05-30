@@ -28,7 +28,7 @@ export class DashboardComponent implements OnDestroy {
         this.courseSubscription = this.router.events.subscribe((event) => {
             if (!(event instanceof NavigationEnd)) return;
             if (!(event.url == '/dashboard')) return;
-            const course = this.router.getCurrentNavigation()?.extras.state;
+            const course = this.router.currentNavigation()?.extras.state;
             if (!course) return;
             this.configureCourse(course as Course);
             this.configureUserInformation('self');
