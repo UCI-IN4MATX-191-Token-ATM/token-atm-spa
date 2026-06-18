@@ -10,12 +10,26 @@ import { TokenOptionRegistry } from 'app/token-options/token-option-registry';
 import { format } from 'date-fns';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { PickTokenOptionModalComponent } from '../pick-token-option-modal/pick-token-option-modal.component';
+import { NgIf, NgFor } from '@angular/common';
+import { CenterDirective } from '../../directives/center.directive';
+import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
+import { TooltipDirective } from 'ngx-bootstrap/tooltip';
+import { FormsModule } from '@angular/forms';
+import { CountAndNounPipe } from '../../utils/pluralize';
 
 @Component({
     selector: 'app-student-record-display',
     templateUrl: './student-record-display.component.html',
     styleUrls: ['./student-record-display.component.sass'],
-    standalone: false
+    imports: [
+        NgIf,
+        CenterDirective,
+        CanvasLoadingToastComponent,
+        TooltipDirective,
+        FormsModule,
+        NgFor,
+        CountAndNounPipe
+    ]
 })
 export class StudentRecordDisplayComponent {
     configuration?: TokenATMConfiguration;

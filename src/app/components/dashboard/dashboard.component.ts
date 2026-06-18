@@ -1,16 +1,17 @@
 import { Component, Inject, isDevMode, type OnDestroy } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import type { Course } from 'app/data/course';
 import type { Subscription } from 'rxjs';
 import { type CourseConfigurable, type TokenATMDashboardRoute, TOKEN_ATM_DASHBOARD_ROUTES } from './dashboard-routing';
 import { CanvasService } from 'app/services/canvas.service';
 import { ModalManagerService } from 'app/services/modal-manager.service';
+import { NgIf, NgFor } from '@angular/common';
 
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.sass'],
-    standalone: false
+    imports: [NgIf, RouterLink, NgFor, RouterLinkActive, RouterOutlet]
 })
 export class DashboardComponent implements OnDestroy {
     private courseSubscription: Subscription | undefined;

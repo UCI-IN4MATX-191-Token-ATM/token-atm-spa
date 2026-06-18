@@ -6,12 +6,24 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { CreateTokenOptionModalComponent } from '../create-token-option-modal/create-token-option-modal.component';
 import { TokenOptionGroupManagementComponent } from '../token-option-group-management/token-option-group-management.component';
 import { ExportRequestModalComponent } from '../export-request-modal/export-request-modal.component';
+import { NgIf, NgFor } from '@angular/common';
+import { BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective } from 'ngx-bootstrap/dropdown';
+import { CollapseDirective } from 'ngx-bootstrap/collapse';
+import { TokenOptionDisplayComponent } from '../token-option-display/token-option-display.component';
 
 @Component({
     selector: 'app-token-option-group-display',
     templateUrl: './token-option-group-display.component.html',
     styleUrls: ['./token-option-group-display.component.sass'],
-    standalone: false
+    imports: [
+        NgIf,
+        BsDropdownDirective,
+        BsDropdownToggleDirective,
+        BsDropdownMenuDirective,
+        CollapseDirective,
+        NgFor,
+        TokenOptionDisplayComponent
+    ]
 })
 export class TokenOptionGroupDisplayComponent {
     @Input() group?: TokenOptionGroup;

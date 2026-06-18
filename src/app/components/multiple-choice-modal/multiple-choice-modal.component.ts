@@ -1,11 +1,12 @@
 import { Component, Input } from '@angular/core';
 import type { ModalChoice } from 'app/services/modal-manager.service';
+import { NgIf, NgFor } from '@angular/common';
 
 @Component({
     selector: 'app-multiple-choice-modal',
     templateUrl: './multiple-choice-modal.component.html',
     styleUrls: ['./multiple-choice-modal.component.sass'],
-    standalone: false
+    imports: [NgIf, NgFor]
 })
 export class MultipleChoiceModalComponent {
     @Input() message = '';

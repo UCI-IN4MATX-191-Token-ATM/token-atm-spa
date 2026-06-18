@@ -6,12 +6,24 @@ import { type BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import type { CourseConfigurable } from '../dashboard/dashboard-routing';
 import { TokenOptionGroupManagementComponent } from '../token-option-group-management/token-option-group-management.component';
 import type { GridViewData } from 'app/token-options/mixins/grid-view-data-source-mixin';
-import { type CdkDragDrop, moveItemInArray, transferArrayItem, CDK_DRAG_CONFIG } from '@angular/cdk/drag-drop';
+import {
+    type CdkDragDrop,
+    moveItemInArray,
+    transferArrayItem,
+    CDK_DRAG_CONFIG,
+    CdkDropList,
+    CdkDrag
+} from '@angular/cdk/drag-drop';
 import { StorageManagerService } from 'app/services/storage-manager.service';
 import { ModalManagerService } from 'app/services/modal-manager.service';
 import type { DisplayedColumnsChangedEvent } from 'ag-grid-community';
 import { ExportRequestModalComponent } from '../export-request-modal/export-request-modal.component';
 import { filter, first, fromEvent } from 'rxjs';
+import { NgIf, NgFor } from '@angular/common';
+import { CenterDirective } from '../../directives/center.directive';
+import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
+import { TokenOptionGroupDisplayComponent } from '../token-option-group-display/token-option-group-display.component';
+import { GridViewDisplayComponent } from '../grid-view-display/grid-view-display.component';
 
 @Component({
     selector: 'app-token-option-configuration',
@@ -25,7 +37,16 @@ import { filter, first, fromEvent } from 'rxjs';
             }
         }
     ],
-    standalone: false
+    imports: [
+        NgIf,
+        CenterDirective,
+        CanvasLoadingToastComponent,
+        NgFor,
+        TokenOptionGroupDisplayComponent,
+        GridViewDisplayComponent,
+        CdkDropList,
+        CdkDrag
+    ]
 })
 export class TokenOptionConfigurationComponent implements CourseConfigurable {
     course?: Course;

@@ -12,12 +12,13 @@ import type { FormField } from 'app/utils/form-field/form-field';
 import { actionNeededTemplate } from 'app/utils/string-templates';
 import type { BsModalRef } from 'ngx-bootstrap/modal';
 import { firstValueFrom } from 'rxjs';
+import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-token-option-management',
     templateUrl: './token-option-management.component.html',
     styleUrls: ['./token-option-management.component.sass'],
-    standalone: false
+    imports: [NgIf]
 })
 export class TokenOptionManagementComponent implements OnInit {
     @Input() tokenOptionType?: string;

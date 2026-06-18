@@ -2,12 +2,16 @@ import { Component } from '@angular/core';
 import { BaseFormField } from 'app/utils/form-field/form-field';
 import { isValid } from 'date-fns';
 import formatInTimeZone from 'date-fns-tz/formatInTimeZone';
+import { BsDatepickerInputDirective, BsDatepickerDirective } from 'ngx-bootstrap/datepicker';
+import { TimepickerComponent } from 'ngx-bootstrap/timepicker';
+import { FormsModule } from '@angular/forms';
+import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-date-time-field',
     templateUrl: './date-time-field.component.html',
     styleUrls: ['./date-time-field.component.sass'],
-    standalone: false
+    imports: [BsDatepickerInputDirective, BsDatepickerDirective, TimepickerComponent, FormsModule, NgIf]
 })
 export class DateTimeFieldComponent extends BaseFormField<
     Date | [Date, string],

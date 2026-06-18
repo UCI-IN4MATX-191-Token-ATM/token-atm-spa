@@ -6,12 +6,13 @@ import type { FormFieldComponentBuilder } from 'app/utils/form-field/form-field-
 import type { FormFieldWrapper } from 'app/utils/form-field/form-field-wrapper';
 import type { Subscription } from 'rxjs';
 import { SwitchFieldItemWrapperComponent } from './switch-field-item-wrapper.component';
+import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-switch-field',
     templateUrl: './switch-field.component.html',
     styleUrls: ['./switch-field.component.sass'],
-    standalone: false
+    imports: [NgIf]
 })
 export class SwitchFieldComponent<
         K extends string | number | symbol,

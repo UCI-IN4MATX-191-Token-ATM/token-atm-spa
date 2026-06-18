@@ -6,12 +6,31 @@ import type { FormFieldCopyPasteHandler } from 'app/utils/form-field/form-field-
 import { isEqual } from 'lodash';
 import { filter, firstValueFrom, Subject, takeUntil } from 'rxjs';
 import { v4 } from 'uuid';
+import { MatFormField, MatSelect, MatOption, MatOptgroup } from '@angular/material/select';
+import { FormsModule } from '@angular/forms';
+import { NgIf, NgFor } from '@angular/common';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatDivider } from '@angular/material/divider';
+import { MatSelectSearchComponent } from 'ngx-mat-select-search';
 
 @Component({
     selector: 'app-single-selection-field',
     templateUrl: './single-selection-field.component.html',
     styleUrls: ['./single-selection-field.component.sass'],
-    standalone: false
+    imports: [
+        MatFormField,
+        MatSelect,
+        FormsModule,
+        NgIf,
+        MatIconButton,
+        MatIcon,
+        MatDivider,
+        MatOption,
+        MatSelectSearchComponent,
+        MatOptgroup,
+        NgFor
+    ]
 })
 export class SingleSelectionFieldComponent<T>
     extends BaseFormField<

@@ -7,6 +7,8 @@ import type { TokenOption } from 'app/token-options/token-option';
 import { countAndNoun } from 'app/utils/pluralize';
 import { actionNeededTemplate } from 'app/utils/string-templates';
 import type { BsModalRef } from 'ngx-bootstrap/modal';
+import { NgIf, NgFor, KeyValuePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 enum MoveOperation {
     TO_THE_TOP = 'To the top of ...',
@@ -19,7 +21,7 @@ enum MoveOperation {
     selector: 'app-move-token-option-modal',
     templateUrl: './move-token-option-modal.component.html',
     styleUrls: ['./move-token-option-modal.component.sass'],
-    standalone: false
+    imports: [NgIf, FormsModule, NgFor, KeyValuePipe]
 })
 export class MoveTokenOptionModalComponent {
     isProcessing = false;

@@ -2,12 +2,14 @@ import { Component, Inject, type OnDestroy } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import type { GridViewData } from 'app/token-options/mixins/grid-view-data-source-mixin';
 import type { Subscription } from 'rxjs';
+import { NgIf } from '@angular/common';
+import { GridViewDisplayComponent } from '../grid-view-display/grid-view-display.component';
 
 @Component({
     selector: 'app-grid-view-external-access',
     templateUrl: './grid-view-external-access.component.html',
     styleUrls: ['./grid-view-external-access.component.sass'],
-    standalone: false
+    imports: [NgIf, GridViewDisplayComponent]
 })
 export class GridViewExternalAccessComponent implements OnDestroy {
     private isListenerActive = false;

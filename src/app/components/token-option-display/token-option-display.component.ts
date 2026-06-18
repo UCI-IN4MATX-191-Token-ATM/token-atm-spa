@@ -9,12 +9,15 @@ import { TokenOptionManagementComponent } from '../token-option-management/token
 import { actionNeededTemplate } from 'app/utils/string-templates';
 import { ExportRequestModalComponent } from '../export-request-modal/export-request-modal.component';
 import { CredentialManagerService } from 'app/services/credential-manager.service';
+import { NgIf } from '@angular/common';
+import { BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective } from 'ngx-bootstrap/dropdown';
+import { CountAndNounPipe } from '../../utils/pluralize';
 
 @Component({
     selector: 'app-token-option-display',
     templateUrl: './token-option-display.component.html',
     styleUrls: ['./token-option-display.component.sass'],
-    standalone: false
+    imports: [NgIf, BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective, CountAndNounPipe]
 })
 export class TokenOptionDisplayComponent {
     hoverFocus = false;

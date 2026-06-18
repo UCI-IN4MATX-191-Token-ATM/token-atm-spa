@@ -1,9 +1,6 @@
 import { Directive, ElementRef, type OnInit, Renderer2, Inject } from '@angular/core';
 
-@Directive({
-    selector: '[appCenter]',
-    standalone: false
-})
+@Directive({ selector: '[appCenter]' })
 export class CenterDirective implements OnInit {
     // https://angular.io/api/core/ElementRef
     // https://angular.io/api/core/Renderer2

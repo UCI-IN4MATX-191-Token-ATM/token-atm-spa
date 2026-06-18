@@ -19,6 +19,10 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { pluralize } from 'app/utils/pluralize';
 import { OptionalCredentialManagementComponent } from '../optional-credential-management/optional-credential-management.component';
 import { CredentialManagerService } from 'app/services/credential-manager.service';
+import { CenterDirective } from '../../directives/center.directive';
+import { FormsModule } from '@angular/forms';
+import { NgFor, NgIf } from '@angular/common';
+import { FormItemComponent } from '../form-item/form-item.component';
 
 type CanvasCredentialAttributes = keyof CanvasCredential;
 
@@ -30,7 +34,7 @@ type CanvasCredentialFormItemInfoMap = {
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.sass'],
-    standalone: false
+    imports: [CenterDirective, FormsModule, NgFor, FormItemComponent, NgIf]
 })
 export class LoginComponent implements AfterViewInit {
     @ViewChild('retrieveCredentialModal') retrieveCredentialModalTemplate?: TemplateRef<unknown>;

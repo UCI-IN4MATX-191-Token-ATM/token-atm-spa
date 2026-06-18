@@ -14,12 +14,14 @@ import { QualtricsService } from 'app/services/qualtrics.service';
 import formatInTimeZone from 'date-fns-tz/formatInTimeZone';
 import { DataConversionHelper } from 'app/utils/data-conversion-helper';
 import type { Student } from 'app/data/student';
+import { CenterDirective } from '../../directives/center.directive';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-dev-test',
     templateUrl: './dev-test.component.html',
     styleUrls: ['./dev-test.component.sass'],
-    standalone: false
+    imports: [CenterDirective, FormsModule]
 })
 export class DevTestComponent {
     course?: Course;

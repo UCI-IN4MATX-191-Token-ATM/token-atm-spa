@@ -12,6 +12,7 @@ import { MultipleSelectionFieldComponent } from '../selection-fields/multiple-se
 import { StaticFormField } from 'app/utils/form-field/static-form-field';
 import * as t from 'io-ts';
 import { unwrapValidation } from 'app/utils/validation-unwrapper';
+import { FormsModule } from '@angular/forms';
 
 const stringArrayDataDef = t.array(t.string);
 
@@ -19,7 +20,7 @@ const stringArrayDataDef = t.array(t.string);
     selector: 'app-multiple-section-date-field',
     templateUrl: './multiple-section-date-field.component.html',
     styleUrls: ['./multiple-section-date-field.component.sass'],
-    standalone: false
+    imports: [FormsModule, ListFieldComponent]
 })
 export class MultipleSectionDateFieldComponent
     implements

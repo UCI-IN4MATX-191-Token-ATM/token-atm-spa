@@ -2,12 +2,14 @@ import { Component, Input } from '@angular/core';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import type { TokenOptionGroup } from 'app/data/token-option-group';
 import type { TokenOption } from 'app/token-options/token-option';
+import { NgIf, NgFor } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-pick-token-option-modal',
     templateUrl: './pick-token-option-modal.component.html',
     styleUrls: ['./pick-token-option-modal.component.sass'],
-    standalone: false
+    imports: [NgIf, FormsModule, NgFor]
 })
 export class PickTokenOptionModalComponent {
     @Input() configuration?: TokenATMConfiguration;

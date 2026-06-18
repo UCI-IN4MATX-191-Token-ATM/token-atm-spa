@@ -8,8 +8,7 @@ import type { BsModalRef } from 'ngx-bootstrap/modal';
 @Component({
     selector: 'app-optional-credential-management',
     templateUrl: './optional-credential-management.component.html',
-    styleUrls: ['./optional-credential-management.component.sass'],
-    standalone: false
+    styleUrls: ['./optional-credential-management.component.sass']
 })
 export class OptionalCredentialManagementComponent<K extends object> implements OnInit {
     @Input() handler?: CredentialHandler<K>;

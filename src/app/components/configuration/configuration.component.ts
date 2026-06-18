@@ -13,12 +13,16 @@ import { EditConfigurationModalComponent } from '../edit-configuration-modal/edi
 import { TokenOptionResolverRegistry } from 'app/token-options/token-option-resolver-registry';
 import { actionNeededTemplate, tokenATMContentListTemplate } from 'app/utils/string-templates';
 import { Router } from '@angular/router';
+import { NgIf } from '@angular/common';
+import { CenterDirective } from '../../directives/center.directive';
+import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-configuration',
     templateUrl: './configuration.component.html',
     styleUrls: ['./configuration.component.sass'],
-    standalone: false
+    imports: [NgIf, CenterDirective, CanvasLoadingToastComponent, FormsModule]
 })
 export class ConfigurationComponent implements CourseConfigurable {
     isProcessing = false;

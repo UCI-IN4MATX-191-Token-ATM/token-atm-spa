@@ -25,12 +25,14 @@ import { ModalManagerService } from 'app/services/modal-manager.service';
 import { v4 as uuidv4 } from 'uuid';
 import { ErrorSerializer } from 'app/utils/error-serializer';
 import { OptionalFieldComponent } from '../form-fields/optional-field/optional-field.component';
+import { NgIf } from '@angular/common';
+import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
 
 @Component({
     selector: 'app-export-request-modal',
     templateUrl: './export-request-modal.component.html',
     styleUrls: ['./export-request-modal.component.sass'],
-    standalone: false
+    imports: [NgIf, CanvasLoadingToastComponent]
 })
 export class ExportRequestModalComponent implements OnInit, OnDestroy {
     private static IS_TIME_RANGE_FILTER_ENABLED = false;

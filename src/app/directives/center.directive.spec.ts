@@ -3,8 +3,8 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { CenterDirective } from './center.directive';
 
 @Component({
-    template: '<div appCenter></div>',
-    standalone: false
+    imports: [CenterDirective],
+    template: '<div appCenter></div>'
 })
 class CenteredComponent {}
 
@@ -14,7 +14,7 @@ describe('CenterDirective', () => {
 
     beforeEach(() => {
         fixture = TestBed.configureTestingModule({
-            declarations: [CenteredComponent, CenterDirective]
+            imports: [CenteredComponent, CenterDirective]
         }).createComponent(CenteredComponent);
         element = fixture.nativeElement.querySelector('div');
         fixture.detectChanges();

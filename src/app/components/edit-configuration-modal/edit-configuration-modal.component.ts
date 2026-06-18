@@ -10,8 +10,7 @@ import type { FormField } from 'app/utils/form-field/form-field';
 @Component({
     selector: 'app-edit-configuration-modal',
     templateUrl: './edit-configuration-modal.component.html',
-    styleUrls: ['./edit-configuration-modal.component.sass'],
-    standalone: false
+    styleUrls: ['./edit-configuration-modal.component.sass']
 })
 export class EditConfigurationModalComponent implements OnInit {
     _isProcessing = false;

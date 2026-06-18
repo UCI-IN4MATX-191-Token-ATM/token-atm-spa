@@ -13,12 +13,26 @@ import type { CourseConfigurable } from '../dashboard/dashboard-routing';
 import type { StudentRecordDisplayComponent } from '../student-record-display/student-record-display.component';
 import { ModalManagerService } from 'app/services/modal-manager.service';
 import { checkAndConfirmTokenATMLogPublished } from 'app/utils/reusable-modals';
+import { NgIf, NgFor } from '@angular/common';
+import { CenterDirective } from '../../directives/center.directive';
+import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
+import { TooltipDirective } from 'ngx-bootstrap/tooltip';
+import { FormsModule } from '@angular/forms';
+import { StudentRecordDisplayComponent as StudentRecordDisplayComponent_1 } from '../student-record-display/student-record-display.component';
 
 @Component({
     selector: 'app-student-list',
     templateUrl: './student-list.component.html',
     styleUrls: ['./student-list.component.sass'],
-    standalone: false
+    imports: [
+        NgIf,
+        CenterDirective,
+        CanvasLoadingToastComponent,
+        TooltipDirective,
+        FormsModule,
+        NgFor,
+        StudentRecordDisplayComponent_1
+    ]
 })
 export class StudentListComponent implements CourseConfigurable {
     // Possible values for the number of students displayed per page in the student list

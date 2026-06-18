@@ -8,12 +8,33 @@ import { isEqual } from 'lodash';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { filter, firstValueFrom, takeUntil } from 'rxjs';
 import { v4 } from 'uuid';
+import { MatFormField, MatSelect, MatOption as MatOption_1, MatOptgroup } from '@angular/material/select';
+import { FormsModule } from '@angular/forms';
+import { NgIf, NgFor } from '@angular/common';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatDivider } from '@angular/material/divider';
+import { MatSelectSearchComponent } from 'ngx-mat-select-search';
 
 @Component({
     selector: 'app-multiple-selection-field',
     templateUrl: './multiple-selection-field.component.html',
     styleUrls: ['./multiple-selection-field.component.sass'],
-    standalone: false
+    imports: [
+        MatFormField,
+        MatSelect,
+        FormsModule,
+        NgIf,
+        MatSlideToggle,
+        MatIconButton,
+        MatIcon,
+        MatDivider,
+        MatOption_1,
+        MatSelectSearchComponent,
+        MatOptgroup,
+        NgFor
+    ]
 })
 export class MultipleSelectionFieldComponent<T>
     extends BaseFormField<[T[], () => Promise<T[]>], T[], [T[], MultipleSelectionFieldComponent<T>]>

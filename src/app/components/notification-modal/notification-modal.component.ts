@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
+import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-notification-modal',
     templateUrl: './notification-modal.component.html',
     styleUrls: ['./notification-modal.component.sass'],
-    standalone: false
+    imports: [NgIf]
 })
 export class NotificationModalComponent {
     @Input() message = '';
