@@ -1,4 +1,4 @@
-import { Component, Inject, isDevMode, type OnDestroy } from '@angular/core';
+import { Component, isDevMode, type OnDestroy, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import type { Course } from 'app/data/course';
 import type { Subscription } from 'rxjs';
@@ -14,6 +14,10 @@ import { NgIf, NgFor } from '@angular/common';
     imports: [NgIf, RouterLink, NgFor, RouterLinkActive, RouterOutlet]
 })
 export class DashboardComponent implements OnDestroy {
+    private router = inject<Router>(Router);
+    private canvasService = inject<CanvasService>(CanvasService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+
     private courseSubscription: Subscription | undefined;
     course: Course | undefined;
     avatarUrl?: string;
@@ -21,11 +25,7 @@ export class DashboardComponent implements OnDestroy {
     email: string | undefined;
     localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-    constructor(
-        @Inject(Router) private router: Router,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService
-    ) {
+    constructor() {
         this.courseSubscription = this.router.events.subscribe((event) => {
             if (!(event instanceof NavigationEnd)) return;
             if (!(event.url == '/dashboard')) return;

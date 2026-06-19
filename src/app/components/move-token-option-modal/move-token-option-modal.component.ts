@@ -1,4 +1,4 @@
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { ModalManagerService } from 'app/services/modal-manager.service';
@@ -24,6 +24,11 @@ enum MoveOperation {
     imports: [NgIf, FormsModule, NgFor, KeyValuePipe]
 })
 export class MoveTokenOptionModalComponent {
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+
     isProcessing = false;
     @Input() configuration?: TokenATMConfiguration;
     @Input() srcOption?: TokenOption;
@@ -34,12 +39,6 @@ export class MoveTokenOptionModalComponent {
 
     moveOperations = MoveOperation;
     selectedOperation: MoveOperation = MoveOperation.TO_THE_TOP;
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService
-    ) {}
 
     onCancel() {
         this.modalRef?.hide();

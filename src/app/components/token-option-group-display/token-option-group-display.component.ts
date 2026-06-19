@@ -1,4 +1,4 @@
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { ModalManagerService } from 'app/services/modal-manager.service';
 import { TokenATMConfigurationManagerService } from 'app/services/token-atm-configuration-manager.service';
@@ -26,16 +26,15 @@ import { TokenOptionDisplayComponent } from '../token-option-display/token-optio
     ]
 })
 export class TokenOptionGroupDisplayComponent {
+    private modalService = inject<BsModalService>(BsModalService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+
     @Input() group?: TokenOptionGroup;
     isCollapsed = false;
     hovering = false;
-
-    constructor(
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService
-    ) {}
 
     onEditGroup(): void {
         if (!this.group) return;

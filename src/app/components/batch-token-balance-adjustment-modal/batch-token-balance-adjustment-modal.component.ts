@@ -1,4 +1,4 @@
-import { Component, Inject, Input, type OnDestroy } from '@angular/core';
+import { Component, Input, type OnDestroy, inject } from '@angular/core';
 import { ProcessedRequest } from 'app/data/processed-request';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import { CanvasService } from 'app/services/canvas.service';
@@ -28,6 +28,10 @@ type MandatoryColumns = {
     imports: [NgIf, FormsModule, NgFor]
 })
 export class BatchTokenBalanceAdjustmentModalComponent implements OnDestroy {
+    private managerService = inject<StudentRecordManagerService>(StudentRecordManagerService);
+    private canvasService = inject<CanvasService>(CanvasService);
+    private csvService = inject<CSVsService>(CSVsService);
+
     isProcessing = false;
     @Input() configuration?: TokenATMConfiguration;
     modalRef?: BsModalRef<unknown>;
@@ -53,12 +57,6 @@ export class BatchTokenBalanceAdjustmentModalComponent implements OnDestroy {
     columnsUsed?: MandatoryColumns;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     firstResult?: string[] | any;
-
-    constructor(
-        @Inject(StudentRecordManagerService) private managerService: StudentRecordManagerService,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(CSVsService) private csvService: CSVsService
-    ) {}
 
     async onSelectFile(event: Event) {
         this.isProcessing = true;

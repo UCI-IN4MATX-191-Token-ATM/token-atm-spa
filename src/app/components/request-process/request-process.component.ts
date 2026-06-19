@@ -1,4 +1,4 @@
-import { Component, Inject, type TemplateRef, ViewChild } from '@angular/core';
+import { Component, type TemplateRef, ViewChild, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import { ModalManagerService } from 'app/services/modal-manager.service';
@@ -22,6 +22,13 @@ import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-load
     imports: [CenterDirective, NgIf, CanvasLoadingToastComponent]
 })
 export class RequestProcessComponent implements CourseConfigurable {
+    private configurationManager = inject<TokenATMConfigurationManagerService>(TokenATMConfigurationManagerService);
+    private requestProcessManagerService = inject<RequestProcessManagerService>(RequestProcessManagerService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private modalService = inject<BsModalService>(BsModalService);
+    private credentialManagerService = inject<CredentialManagerService>(CredentialManagerService);
+    private router = inject<Router>(Router);
+
     course?: Course;
     configuration?: TokenATMConfiguration;
     isProcessing = false;
@@ -33,15 +40,6 @@ export class RequestProcessComponent implements CourseConfigurable {
     @ViewChild('missingCredentialModal') private missingCredentialModalTemplate?: TemplateRef<unknown>;
     missingCredentialMsg?: string;
     missingCredentialPromiseResolve?: (v: string) => void;
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService) private configurationManager: TokenATMConfigurationManagerService,
-        @Inject(RequestProcessManagerService) private requestProcessManagerService: RequestProcessManagerService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(CredentialManagerService) private credentialManagerService: CredentialManagerService,
-        @Inject(Router) private router: Router
-    ) {}
 
     async configureCourse(course: Course): Promise<void> {
         this.course = course;

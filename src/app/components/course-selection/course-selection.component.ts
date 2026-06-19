@@ -1,4 +1,4 @@
-import { Component, Inject, type OnInit } from '@angular/core';
+import { Component, type OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import type { Course } from 'app/data/course';
 import { FormItemInfo } from 'app/data/form-item-info';
@@ -20,6 +20,13 @@ import { CourseInfoItemComponent } from '../course-info-item/course-info-item.co
     imports: [NgIf, CenterDirective, CanvasLoadingToastComponent, FormItemComponent, NgFor, CourseInfoItemComponent]
 })
 export class CourseSelectionComponent implements OnInit {
+    private canvasService = inject<CanvasService>(CanvasService);
+    private router = inject<Router>(Router);
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private modalService = inject<BsModalService>(BsModalService);
+
     loading = true;
     coursesEnrolledAsTeacher: Course[] = [];
     coursesEnrolledAsTA: Course[] = [];
@@ -29,14 +36,6 @@ export class CourseSelectionComponent implements OnInit {
 
     termItemInfo = new FormItemInfo('termName', 'Search for Term', 'text');
     termName = '';
-
-    constructor(
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(Router) private router: Router,
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(BsModalService) private modalService: BsModalService
-    ) {}
 
     ngOnInit() {
         this.loading = true;

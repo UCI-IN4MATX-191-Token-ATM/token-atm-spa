@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Output } from '@angular/core';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { ProcessedRequest } from 'app/data/processed-request';
 import type { Student } from 'app/data/student';
 import type { StudentRecord } from 'app/data/student-record';
@@ -32,6 +32,11 @@ import { CountAndNounPipe } from '../../utils/pluralize';
     ]
 })
 export class StudentRecordDisplayComponent {
+    private recordManagerService = inject<StudentRecordManagerService>(StudentRecordManagerService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private modalService = inject<BsModalService>(BsModalService);
+    private tokenOptionRegistry = inject<TokenOptionRegistry>(TokenOptionRegistry);
+
     configuration?: TokenATMConfiguration;
     student?: Student;
     studentRecord?: StudentRecord;
@@ -39,13 +44,6 @@ export class StudentRecordDisplayComponent {
     tokenAdjustmentMessage = '';
     @Output() goBack = new EventEmitter<void>();
     logPublished = false;
-
-    constructor(
-        @Inject(StudentRecordManagerService) private recordManagerService: StudentRecordManagerService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(TokenOptionRegistry) private tokenOptionRegistry: TokenOptionRegistry
-    ) {}
 
     public async configureStudent(
         configuration: TokenATMConfiguration,

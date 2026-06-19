@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import type { TokenOptionGroup } from 'app/data/token-option-group';
@@ -19,6 +19,9 @@ import { generateRandomString } from 'app/utils/random-string-generator';
     providedIn: 'root'
 })
 export class TokenATMConfigurationManagerService {
+    private canvasService = inject<CanvasService>(CanvasService);
+    private tokenOptionResolverRegistry = inject<TokenOptionResolverRegistry>(TokenOptionResolverRegistry);
+
     private static TOKEN_ATM_CONFIGURATION_PAGE_NAME = 'Token ATM Configuration';
     private static TOKEN_ATM_SECURE_CONFIGURATION_PAGE_NAME = 'Token ATM Encryption Key (PLEASE DO NOT PUBLISH IT)'; // TODO: Remove 'IT', and maybe 'PLEASE'
     private static TOKEN_ATM_AVAILABLE_TOKEN_OPTIONS_PAGE_NAME = 'Token ATM - Available Token Options';
@@ -26,11 +29,6 @@ export class TokenATMConfigurationManagerService {
     private static TOKEN_ATM_MODULE_PREFIX = 'Token ATM';
     private static TOKEN_ATM_QUIZ_PREFIX = 'Token ATM Request Submission - ';
     private static TOKEN_ATM_LOG_ASSIGNMENT_NAME = 'Token ATM Log';
-
-    constructor(
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(TokenOptionResolverRegistry) private tokenOptionResolverRegistry: TokenOptionResolverRegistry
-    ) {}
 
     private resolvePageContent(rawData: string): string {
         const data = HTMLParse(rawData);

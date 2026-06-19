@@ -1,4 +1,4 @@
-import { Component, Inject, type TemplateRef, ViewChild } from '@angular/core';
+import { Component, type TemplateRef, ViewChild, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import { TokenATMConfigurationManagerService } from 'app/services/token-atm-configuration-manager.service';
@@ -49,19 +49,18 @@ import { GridViewDisplayComponent } from '../grid-view-display/grid-view-display
     ]
 })
 export class TokenOptionConfigurationComponent implements CourseConfigurable {
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private modalService = inject<BsModalService>(BsModalService);
+    private storageManagerService = inject<StorageManagerService>(StorageManagerService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+
     course?: Course;
     configuration?: TokenATMConfiguration;
 
     isGridView = false;
     gridViewData?: [GridViewData[], string[]];
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(StorageManagerService) private storageManagerService: StorageManagerService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService
-    ) {}
 
     async configureCourse(course: Course): Promise<void> {
         this.course = course;

@@ -1,4 +1,4 @@
-import { Component, EnvironmentInjector, Inject, Input, type OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, EnvironmentInjector, Input, type OnInit, ViewChild, ViewContainerRef, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { CredentialManagerService } from 'app/services/credential-manager.service';
@@ -21,6 +21,19 @@ import { NgIf } from '@angular/common';
     imports: [NgIf]
 })
 export class TokenOptionManagementComponent implements OnInit {
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private componentFactoryRegistry = inject<TokenOptionFieldComponentFactoryRegistry>(
+        TokenOptionFieldComponentFactoryRegistry
+    );
+    private tokenOptionRegistry = inject<TokenOptionRegistry>(TokenOptionRegistry);
+    private tokenOptionResolverRegistry = inject<TokenOptionResolverRegistry>(TokenOptionResolverRegistry);
+    private environmentInjector = inject<EnvironmentInjector>(EnvironmentInjector);
+    private credentialManagerService = inject<CredentialManagerService>(CredentialManagerService);
+    private router = inject<Router>(Router);
+
     @Input() tokenOptionType?: string;
     @Input() value?: TokenOptionGroup | TokenOption;
     @ViewChild('tokenOptionField', { read: ViewContainerRef, static: true }) tokenOptionContainer?: ViewContainerRef;
@@ -32,19 +45,6 @@ export class TokenOptionManagementComponent implements OnInit {
 
     private _isReadOnly = true;
     private _isProcessing = false;
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(TokenOptionFieldComponentFactoryRegistry)
-        private componentFactoryRegistry: TokenOptionFieldComponentFactoryRegistry,
-        @Inject(TokenOptionRegistry) private tokenOptionRegistry: TokenOptionRegistry,
-        @Inject(TokenOptionResolverRegistry) private tokenOptionResolverRegistry: TokenOptionResolverRegistry,
-        @Inject(EnvironmentInjector) private environmentInjector: EnvironmentInjector,
-        @Inject(CredentialManagerService) private credentialManagerService: CredentialManagerService,
-        @Inject(Router) private router: Router
-    ) {}
 
     ngOnInit() {
         if (

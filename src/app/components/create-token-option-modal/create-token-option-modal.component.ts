@@ -1,4 +1,4 @@
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import type { TokenOptionGroup } from 'app/data/token-option-group';
 import { TokenOptionRegistry } from 'app/token-options/token-option-registry';
 import { type BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
@@ -17,17 +17,15 @@ import { FormsModule } from '@angular/forms';
     imports: [NgIf, FormsModule, NgFor]
 })
 export class CreateTokenOptionModalComponent {
+    private tokenOptionRegistry = inject<TokenOptionRegistry>(TokenOptionRegistry);
+    private modalService = inject<BsModalService>(BsModalService);
+    private credentialManagerService = inject<CredentialManagerService>(CredentialManagerService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private router = inject<Router>(Router);
+
     @Input() group?: TokenOptionGroup;
     modalRef?: BsModalRef<unknown>;
     isProcessing = false;
-
-    constructor(
-        @Inject(TokenOptionRegistry) private tokenOptionRegistry: TokenOptionRegistry,
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(CredentialManagerService) private credentialManagerService: CredentialManagerService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(Router) private router: Router
-    ) {}
 
     selectedOption = this.options[0]?.[0];
 

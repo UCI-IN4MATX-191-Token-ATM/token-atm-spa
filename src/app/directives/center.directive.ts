@@ -1,10 +1,11 @@
-import { Directive, ElementRef, type OnInit, Renderer2, Inject } from '@angular/core';
+import { Directive, ElementRef, type OnInit, Renderer2, inject } from '@angular/core';
 
 @Directive({ selector: '[appCenter]' })
 export class CenterDirective implements OnInit {
     // https://angular.io/api/core/ElementRef
     // https://angular.io/api/core/Renderer2
-    constructor(@Inject(Renderer2) private renderer: Renderer2, @Inject(ElementRef) private element: ElementRef) {}
+    private renderer = inject<Renderer2>(Renderer2);
+    private element = inject<ElementRef>(ElementRef);
 
     ngOnInit(): void {
         ['d-flex', 'align-items-center', 'justify-content-center', 'vh-100'].forEach((cls: string) => {

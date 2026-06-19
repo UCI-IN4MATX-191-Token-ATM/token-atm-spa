@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { CanvasService } from 'app/services/canvas.service';
@@ -24,6 +24,11 @@ import { FormsModule } from '@angular/forms';
     imports: [CenterDirective, FormsModule]
 })
 export class DevTestComponent {
+    private manager = inject<TokenATMConfigurationManagerService>(TokenATMConfigurationManagerService);
+    private canvasService = inject<CanvasService>(CanvasService);
+    private tokenOptionResolverRegistry = inject<TokenOptionResolverRegistry>(TokenOptionResolverRegistry);
+    private qualtricsService = inject<QualtricsService>(QualtricsService);
+
     course?: Course;
     qualtricsSurveyId = 'SV_560f6LnM1eF0VdI';
     qualtricsFieldName = 'Email';
@@ -31,13 +36,6 @@ export class DevTestComponent {
     private testPageId?: string;
     testPageName = 'Token ATM Configuration';
     testAssignmentName = 'Token ATM Log';
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService) private manager: TokenATMConfigurationManagerService,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(TokenOptionResolverRegistry) private tokenOptionResolverRegistry: TokenOptionResolverRegistry,
-        @Inject(QualtricsService) private qualtricsService: QualtricsService
-    ) {}
 
     async configureCourse(course: Course): Promise<void> {
         this.course = course;

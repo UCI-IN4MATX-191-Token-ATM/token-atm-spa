@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import type { AxiosRequestConfig } from 'axios';
 import { unzipRaw } from 'unzipit';
 import { AxiosService, type IPCCompatibleAxiosResponse, isNetworkOrServerError } from './axios.service';
@@ -9,6 +9,11 @@ import { ExponentialBackoffExecutorService } from './exponential-backoff-executo
     providedIn: 'root'
 })
 export class QualtricsService {
+    private axiosService = inject<AxiosService>(AxiosService);
+    private exponentialBackoffExecutorService = inject<ExponentialBackoffExecutorService>(
+        ExponentialBackoffExecutorService
+    );
+
     #dataCenter?: string;
     #clientID?: string;
     #clientSecret?: string;
@@ -17,12 +22,6 @@ export class QualtricsService {
     private static WAIT_SECONDS = 2;
     private static RETRY_MSG = 'Fail to communicate with Qualtrics. Retrying...';
     private participationCache: Map<string, Set<string>> = new Map<string, Set<string>>();
-
-    constructor(
-        @Inject(AxiosService) private axiosService: AxiosService,
-        @Inject(ExponentialBackoffExecutorService)
-        private exponentialBackoffExecutorService: ExponentialBackoffExecutorService
-    ) {}
 
     public hasCredentialConfigured(): boolean {
         return this.#dataCenter != undefined && this.#clientID != undefined && this.#clientSecret != undefined;

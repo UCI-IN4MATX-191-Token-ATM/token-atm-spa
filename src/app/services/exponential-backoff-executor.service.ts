@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { MatSnackBar, type MatSnackBarRef, type TextOnlySnackBar } from '@angular/material/snack-bar';
 import { first } from 'rxjs';
 
@@ -6,7 +6,7 @@ import { first } from 'rxjs';
     providedIn: 'root'
 })
 export class ExponentialBackoffExecutorService {
-    constructor(@Inject(MatSnackBar) private snackBar: MatSnackBar) {}
+    private snackBar = inject<MatSnackBar>(MatSnackBar);
 
     public async execute<T>(
         executor: () => Promise<T>,

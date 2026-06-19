@@ -1,4 +1,4 @@
-import { Component, Inject, ViewChild } from '@angular/core';
+import { Component, ViewChild, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import { FormItemInfo } from 'app/data/form-item-info';
 import type { Student } from 'app/data/student';
@@ -35,6 +35,13 @@ import { StudentRecordDisplayComponent as StudentRecordDisplayComponent_1 } from
     ]
 })
 export class StudentListComponent implements CourseConfigurable {
+    private canvasService = inject<CanvasService>(CanvasService);
+    private tokenATMConfigurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private modalService = inject<BsModalService>(BsModalService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+
     // Possible values for the number of students displayed per page in the student list
     public POSSIBLE_PAGE_COUNTS = [5, 10, 25, 50];
     // default number of students displayed is 50
@@ -61,14 +68,6 @@ export class StudentListComponent implements CourseConfigurable {
 
     studentItemInfo = new FormItemInfo('studentSearchTerm', 'Search for Students', 'text');
     studentSearchTerm = '';
-
-    constructor(
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(TokenATMConfigurationManagerService)
-        private tokenATMConfigurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService
-    ) {}
 
     async batchImport(): Promise<void> {
         if (!this.configuration) return;

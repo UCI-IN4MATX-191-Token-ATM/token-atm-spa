@@ -1,12 +1,12 @@
 import {
     Component,
     EnvironmentInjector,
-    Inject,
     Input,
     type OnDestroy,
     type OnInit,
     ViewChild,
-    ViewContainerRef
+    ViewContainerRef,
+    inject
 } from '@angular/core';
 import type { ProcessedRequest } from 'app/data/processed-request';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
@@ -35,6 +35,11 @@ import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-load
     imports: [NgIf, CanvasLoadingToastComponent]
 })
 export class ExportRequestModalComponent implements OnInit, OnDestroy {
+    private canvasService = inject<CanvasService>(CanvasService);
+    private environmentInjector = inject<EnvironmentInjector>(EnvironmentInjector);
+    private requestExporterService = inject<RequestExporterService>(RequestExporterService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+
     private static IS_TIME_RANGE_FILTER_ENABLED = false;
     private static SAVED_START_TIME = set(new Date(), {
         hours: 0,
@@ -66,13 +71,6 @@ export class ExportRequestModalComponent implements OnInit, OnDestroy {
     fileName?: string;
     message?: string;
     isProcessing = false;
-
-    constructor(
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(EnvironmentInjector) private environmentInjector: EnvironmentInjector,
-        @Inject(RequestExporterService) private requestExporterService: RequestExporterService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService
-    ) {}
 
     async ngOnInit(): Promise<void> {
         if (!this.configuration || !this.configFieldContainerRef)

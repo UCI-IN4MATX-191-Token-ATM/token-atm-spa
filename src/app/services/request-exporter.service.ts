@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { StudentRecordManagerService } from './student-record-manager.service';
 import type { ProcessedRequest } from 'app/data/processed-request';
 import type { Student } from 'app/data/student';
@@ -105,10 +105,8 @@ export class RequestExportInstance {
     providedIn: 'root'
 })
 export class RequestExporterService {
-    constructor(
-        @Inject(StudentRecordManagerService) private studentRecordManagerService: StudentRecordManagerService,
-        @Inject(CSVsService) private csvService: CSVsService
-    ) {}
+    private studentRecordManagerService = inject<StudentRecordManagerService>(StudentRecordManagerService);
+    private csvService = inject<CSVsService>(CSVsService);
 
     public createRequestExportInstance(
         configuration: TokenATMConfiguration,

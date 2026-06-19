@@ -1,4 +1,4 @@
-import { Component, EnvironmentInjector, Inject, Input, type OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, EnvironmentInjector, Input, type OnInit, ViewChild, ViewContainerRef, inject } from '@angular/core';
 import { StringInputFieldComponent } from '../form-fields/string-input-field/string-input-field.component';
 import { StringTextareaFieldComponent } from '../form-fields/string-textarea-field/string-textarea-field.component';
 import { TokenATMConfigurationManagerService } from 'app/services/token-atm-configuration-manager.service';
@@ -13,6 +13,11 @@ import type { FormField } from 'app/utils/form-field/form-field';
     styleUrls: ['./edit-configuration-modal.component.sass']
 })
 export class EditConfigurationModalComponent implements OnInit {
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private environmentInjector = inject<EnvironmentInjector>(EnvironmentInjector);
+
     _isProcessing = false;
     modalRef?: BsModalRef<unknown>;
     @Input() configuration?: TokenATMConfiguration;
@@ -20,13 +25,6 @@ export class EditConfigurationModalComponent implements OnInit {
     @ViewChild('container', { read: ViewContainerRef, static: true }) container?: ViewContainerRef;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     field?: FormField<TokenATMConfiguration, [string, string], any>;
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(EnvironmentInjector)
-        private environmentInjector: EnvironmentInjector
-    ) {}
 
     ngOnInit() {
         if (!this.container || !this.configuration) throw new Error('Failed to initialize configuration editing modal'); // TODO: Double check phrasing

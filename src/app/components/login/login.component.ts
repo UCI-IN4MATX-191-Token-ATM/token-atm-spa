@@ -1,11 +1,11 @@
 import {
     type AfterViewInit,
     Component,
-    Inject,
     isDevMode,
     SecurityContext,
     type TemplateRef,
-    ViewChild
+    ViewChild,
+    inject
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormItemInfo } from 'app/data/form-item-info';
@@ -37,6 +37,14 @@ type CanvasCredentialFormItemInfoMap = {
     imports: [CenterDirective, FormsModule, NgFor, FormItemComponent, NgIf]
 })
 export class LoginComponent implements AfterViewInit {
+    private canvasService = inject<CanvasService>(CanvasService);
+    private storageManagerService = inject<StorageManagerService>(StorageManagerService);
+    private router = inject<Router>(Router);
+    private modalService = inject<BsModalService>(BsModalService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private sanitizer = inject<DomSanitizer>(DomSanitizer);
+    private credentialManagerService = inject<CredentialManagerService>(CredentialManagerService);
+
     @ViewChild('retrieveCredentialModal') retrieveCredentialModalTemplate?: TemplateRef<unknown>;
     @ViewChild('storeCredentialModal') storeCredentialModalTemplate?: TemplateRef<unknown>;
     retrieveCredentialModalRef?: BsModalRef<unknown>;
@@ -51,16 +59,6 @@ export class LoginComponent implements AfterViewInit {
     loadCredentialErrorMessage: string | undefined = undefined;
     isSavingCredentials = false;
     isProcessing = false;
-
-    constructor(
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(StorageManagerService) private storageManagerService: StorageManagerService,
-        @Inject(Router) private router: Router,
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(DomSanitizer) private sanitizer: DomSanitizer,
-        @Inject(CredentialManagerService) private credentialManagerService: CredentialManagerService
-    ) {}
 
     static CANVAS_CREDENTIAL_FORM_ITEM_INFO_MAP: CanvasCredentialFormItemInfoMap = {
         canvasURL: new FormItemInfo(
