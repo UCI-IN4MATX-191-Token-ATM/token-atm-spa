@@ -7,7 +7,7 @@ import {
     tokenOptionValidationWrapper
 } from '../token-option-field-component-factory';
 import { TokenOptionGroup } from 'app/data/token-option-group';
-import { Injectable, type EnvironmentInjector, type ViewContainerRef, Inject } from '@angular/core';
+import { Injectable, type EnvironmentInjector, type ViewContainerRef, inject } from '@angular/core';
 import type { FormField } from 'app/utils/form-field/form-field';
 import {
     EarnByModuleTokenOptionDataDef,
@@ -32,9 +32,7 @@ type ModuleData = t.TypeOf<typeof ModuleDataDef>;
 
 @Injectable()
 export class EarnByModuleTokenOptionFieldComponentFactory extends TokenOptionFieldComponentFactory<EarnByModuleTokenOption> {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {
-        super();
-    }
+    private canvasService = inject<CanvasService>(CanvasService);
 
     public create(environmentInjector: EnvironmentInjector): [
         (viewContainerRef: ViewContainerRef) => void,

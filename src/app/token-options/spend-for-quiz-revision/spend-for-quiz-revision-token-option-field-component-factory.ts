@@ -8,7 +8,7 @@ import {
     tokenOptionFieldComponentBuilder,
     tokenOptionValidationWrapper
 } from '../token-option-field-component-factory';
-import { Inject, type EnvironmentInjector, type ViewContainerRef, Injectable } from '@angular/core';
+import { type EnvironmentInjector, type ViewContainerRef, Injectable, inject } from '@angular/core';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import type { FormField } from 'app/utils/form-field/form-field';
 import { CanvasService } from 'app/services/canvas.service';
@@ -21,9 +21,7 @@ import {
 
 @Injectable()
 export class SpendForQuizRevisionTokenOptionFieldComponentFactory extends TokenOptionFieldComponentFactory<SpendForQuizRevisionTokenOption> {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {
-        super();
-    }
+    private canvasService = inject<CanvasService>(CanvasService);
 
     public override create(environmentInjector: EnvironmentInjector): [
         (viewContainerRef: ViewContainerRef) => void,

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Input, type OnDestroy } from '@angular/core';
+import { Component, EventEmitter, Input, type OnDestroy, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ErrorSerializer } from 'app/utils/error-serializer';
 import { BaseFormField, type ObservableFormField } from 'app/utils/form-field/form-field';
@@ -45,6 +45,8 @@ export class LazySingleSelectionFieldComponent<T>
     >
     implements OnDestroy, ObservableFormField<LazyLoadData<T>>
 {
+    private snackBar = inject<MatSnackBar>(MatSnackBar);
+
     @Input() optionRenderer: (value: T) => string = (v) => (v as object).toString();
     @Input() isEqual: (a: T, b: T) => boolean = isEqual;
     @Input() allowUnselect = false;
@@ -69,10 +71,6 @@ export class LazySingleSelectionFieldComponent<T>
     private optionFactory?: () => Promise<T[]>;
 
     _onDestroy$ = new EventEmitter<void>();
-
-    constructor(@Inject(MatSnackBar) private snackBar: MatSnackBar) {
-        super();
-    }
 
     public get isProcessing(): boolean {
         return this.srcValueTaskCnt != 0;

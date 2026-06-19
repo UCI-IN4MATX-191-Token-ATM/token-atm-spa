@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Input, type OnDestroy } from '@angular/core';
+import { Component, EventEmitter, Input, type OnDestroy, inject } from '@angular/core';
 import type { MatOption, MatOptionSelectionChange } from '@angular/material/core';
 import { ErrorSerializer } from 'app/utils/error-serializer';
 import { BaseFormField } from 'app/utils/form-field/form-field';
@@ -40,6 +40,8 @@ export class MultipleSelectionFieldComponent<T>
     extends BaseFormField<[T[], () => Promise<T[]>], T[], [T[], MultipleSelectionFieldComponent<T>]>
     implements OnDestroy
 {
+    private snackBar = inject<MatSnackBar>(MatSnackBar);
+
     @Input() optionRenderer: (value: T) => string = (v) => (v as object).toString();
     @Input() isEqual: (a: T, b: T) => boolean = isEqual;
     @Input() allowShowSelected = true;
@@ -68,10 +70,6 @@ export class MultipleSelectionFieldComponent<T>
     isInvalidOptionValidationOutdated = false;
 
     _onDestroy$ = new EventEmitter<void>();
-
-    constructor(@Inject(MatSnackBar) private snackBar: MatSnackBar) {
-        super();
-    }
 
     public get isProcessing(): boolean {
         return this.srcValueTaskCnt != 0;

@@ -9,12 +9,12 @@ import {
     Injectable,
     EnvironmentInjector,
     ViewContainerRef,
-    Inject,
     Component,
     type OnInit,
     type OnDestroy,
     ViewChild,
-    createComponent
+    createComponent,
+    inject
 } from '@angular/core';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { BaseFormField, type FormField, type ObservableFormField } from 'app/utils/form-field/form-field';
@@ -71,6 +71,9 @@ export class EarnByQuestionProSurveyFormFieldComponent
         OnInit,
         OnDestroy
 {
+    private questionProService = inject<QuestionProService>(QuestionProService);
+    private environmentInjector = inject<EnvironmentInjector>(EnvironmentInjector);
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     private subscription?: Subscription;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -89,10 +92,7 @@ export class EarnByQuestionProSurveyFormFieldComponent
     private renderer: (containerRef: ViewContainerRef) => void;
     @ViewChild('container', { static: true, read: ViewContainerRef }) private containerRef?: ViewContainerRef;
 
-    constructor(
-        @Inject(QuestionProService) private questionProService: QuestionProService,
-        @Inject(EnvironmentInjector) private environmentInjector: EnvironmentInjector
-    ) {
+    constructor() {
         super();
         const _builder = createFieldComponentWithLabel(
             SingleSelectionFieldComponent<'Custom Variable' | 'Student Response'>,
@@ -313,9 +313,7 @@ export class EarnByQuestionProSurveyFormFieldComponent
 
 @Injectable()
 export class EarnByQuestionProSurveyTokenOptionFieldComponentFactory extends TokenOptionFieldComponentFactory<EarnByQuestionProSurveyTokenOption> {
-    constructor(@Inject(QuestionProService) private questionProService: QuestionProService) {
-        super();
-    }
+    private questionProService = inject<QuestionProService>(QuestionProService);
 
     public override create(environmentInjector: EnvironmentInjector): [
         (viewContainerRef: ViewContainerRef) => void,

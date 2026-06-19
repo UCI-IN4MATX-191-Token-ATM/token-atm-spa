@@ -1,4 +1,4 @@
-import { Inject, Injectable, InjectionToken, Optional, type Type } from '@angular/core';
+import { Injectable, InjectionToken, type Type, inject } from '@angular/core';
 import type { TokenOptionGroup } from 'app/data/token-option-group';
 import type { TokenOption } from 'app/token-options/token-option';
 import type { TokenOptionResolver } from './token-option-resolver';
@@ -63,11 +63,9 @@ export class TokenOptionResolverRegistry {
     private _tokenOptionResolversMap = new Map<string, TokenOptionResolver<TokenOption>>();
     private _defaultTokenOptionResolversMap: Map<string, Type<TokenOption>>; // TODO: use object-key map directly to allow dynamic registration?
 
-    constructor(
-        @Optional()
-        @Inject(TOKEN_OPTION_RESOLVER_INJECTION_TOKEN)
-        tokenOptionResolvers?: TokenOptionResolver<TokenOption>[]
-    ) {
+    constructor() {
+        const tokenOptionResolvers = inject(TOKEN_OPTION_RESOLVER_INJECTION_TOKEN, { optional: true });
+
         if (tokenOptionResolvers)
             tokenOptionResolvers.forEach((resolver) => {
                 this._tokenOptionResolversMap.set(resolver.type, resolver);

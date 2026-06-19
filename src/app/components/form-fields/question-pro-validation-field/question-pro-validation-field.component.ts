@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import type { QuestionProCredential } from 'app/credential-handlers/question-pro-credential-handler';
 import { QuestionProService } from 'app/services/question-pro.service';
 import { ErrorSerializer } from 'app/utils/error-serializer';
@@ -21,10 +21,12 @@ export class QuestionProValidationFieldComponent<
     extends ForwardFormField<F>
     implements FormFieldWrapper<F, ExtractSrc<F>, ExtractDest<F>, ExtractVP<F>>
 {
+    private questionProService = inject(QuestionProService);
+
     isProcessing = false;
     message?: string = undefined;
 
-    constructor(@Inject(QuestionProService) private questionProService: QuestionProService) {
+    constructor() {
         super();
     }
 

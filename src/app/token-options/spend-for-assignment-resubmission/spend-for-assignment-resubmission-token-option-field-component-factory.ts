@@ -13,7 +13,7 @@ import {
     tokenOptionFieldComponentBuilder,
     tokenOptionValidationWrapper
 } from '../token-option-field-component-factory';
-import { Inject, type EnvironmentInjector, type ViewContainerRef, Injectable } from '@angular/core';
+import { type EnvironmentInjector, type ViewContainerRef, Injectable, inject } from '@angular/core';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import type { FormField } from 'app/utils/form-field/form-field';
 import { CanvasService } from 'app/services/canvas.service';
@@ -22,9 +22,7 @@ import { DateTimeFieldComponent } from 'app/components/form-fields/date-time-fie
 
 @Injectable()
 export class SpendForAssignmentResubmissionTokenOptionFieldComponentFactory extends TokenOptionFieldComponentFactory<SpendForAssignmentResubmissionTokenOption> {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {
-        super();
-    }
+    private canvasService = inject<CanvasService>(CanvasService);
 
     public override create(environmentInjector: EnvironmentInjector): [
         (viewContainerRef: ViewContainerRef) => void,
