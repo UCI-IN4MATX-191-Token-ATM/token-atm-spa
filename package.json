@@ -70,7 +70,7 @@
         "@angular-eslint/template-parser": "20.7.0",
         "@angular/cli": "~20.3.29",
         "@angular/compiler-cli": "^20.3.25",
-        "@types/jasmine": "^5.1.15",
+        "@types/jasmine": "^6.0.0",
         "@types/lodash": "^4.17.24",
         "@types/papaparse": "^5.5.2",
         "@types/uuid": "^9.0.1",
@@ -82,10 +82,10 @@
         "eslint-plugin-markdown": "^3.0.0",
         "eslint-plugin-prettier": "^4.2.5",
         "husky": "^8.0.0",
-        "jasmine": "~5.9.0",
-        "jasmine-core": "^5.13.0",
+        "jasmine": "~6.3.0",
+        "jasmine-core": "^6.3.0",
         "karma": "~6.4.0",
-        "karma-chrome-launcher": "~3.1.0",
+        "karma-chrome-launcher": "~3.2.0",
         "karma-coverage": "^2.2.1",
         "karma-jasmine": "^5.1.0",
         "karma-jasmine-html-reporter": "^2.2.0",
@@ -99,6 +99,12 @@
         "webpack-dev-middleware": "^6.1.2",
         "decamelize-keys": {
             "type-fest": "^4.20.1"
+        },
+        "karma-jasmine": {
+            "jasmine-core": "^6.3.0"
+        },
+        "karma-jasmine-html-reporter": {
+            "jasmine-core": "^6.3.0"
         }
     }
 }
