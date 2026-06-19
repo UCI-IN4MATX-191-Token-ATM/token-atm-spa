@@ -15,7 +15,7 @@
     "dependencies": {
         "@angular-devkit/core": "^20.0.0",
         "@angular-devkit/schematics": "^20.3.29",
-        "typescript": "~5.8.0"
+        "typescript": "~5.9.0"
     },
     "devDependencies": {
         "@types/jasmine": "^6.0.0",
