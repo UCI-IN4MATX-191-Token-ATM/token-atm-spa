@@ -9,8 +9,7 @@ import { createFieldComponentWithLabel } from 'app/token-options/token-option-fi
 @Component({
     selector: 'app-create-configuration-modal',
     templateUrl: './create-configuration-modal.component.html',
-    styleUrls: ['./create-configuration-modal.component.sass'],
-    standalone: false
+    styleUrls: ['./create-configuration-modal.component.sass']
 })
 export class CreateConfigurationModalComponent implements OnInit {
     private configurationManagerService = inject<TokenATMConfigurationManagerService>(
