@@ -14,7 +14,7 @@
     "schematics": "./src/collection.json",
     "dependencies": {
         "@angular-devkit/core": "^20.0.0",
-        "@angular-devkit/schematics": "^20.3.29",
+        "@angular-devkit/schematics": "^20.3.43",
         "typescript": "~5.9.0"
     },
     "devDependencies": {
