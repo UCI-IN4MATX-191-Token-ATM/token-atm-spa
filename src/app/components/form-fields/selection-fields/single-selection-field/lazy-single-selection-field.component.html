@@ -23,9 +23,9 @@
                         <mat-icon>content_paste</mat-icon>
                     </button>
                 </div>
-                <mat-divider *ngIf="copyPasteHandler" class="m-1"></mat-divider>
+                <mat-divider *ngIf="copyPasteHandler" class="m-1" />
                 <mat-option>
-                    <ngx-mat-select-search [(ngModel)]="filterText" placeholderLabel=""></ngx-mat-select-search>
+                    <ngx-mat-select-search [(ngModel)]="filterText" placeholderLabel="" />
                 </mat-option>
                 <mat-option *ngIf="allowUnselect" [disabled]="isReadOnly || !hasLoaded">Click to unselect</mat-option>
                 <mat-optgroup
@@ -43,7 +43,7 @@
                         {{ optionRenderer(invalidOption) }}
                     </mat-option>
                 </mat-optgroup>
-                <mat-divider *ngIf="isInvalidOptionFiltered" class="m-1"></mat-divider>
+                <mat-divider *ngIf="isInvalidOptionFiltered" class="m-1" />
                 <mat-option
                     *ngFor="let option of validOptions; let i = index"
                     [value]="option"

@@ -57,7 +57,7 @@
         <ng-container *ngIf="group.tokenOptions.length > 0; else emptyPrompt">
             <ul class="list-group list-group-flush m-1">
                 <li class="list-group-item" *ngFor="let option of group.tokenOptions">
-                    <app-token-option-display [option]="option"></app-token-option-display>
+                    <app-token-option-display [option]="option" />
                 </li>
             </ul>
         </ng-container>

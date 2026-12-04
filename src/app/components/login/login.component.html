@@ -10,7 +10,7 @@
                         [info]="getCredentialsFormItemInfoMap()[credentialID]"
                         [(data)]="credentials.canvas[credentialID]"
                         [disabled]="isProcessing"
-                    ></app-form-item>
+                    />
                 </ng-container>
             </div>
             <div>
@@ -59,11 +59,7 @@
     </div>
     <div class="modal-body">
         <form>
-            <app-form-item
-                [info]="getPasswordFormItemInfo()"
-                [(data)]="password"
-                [disabled]="isProcessing"
-            ></app-form-item>
+            <app-form-item [info]="getPasswordFormItemInfo()" [(data)]="password" [disabled]="isProcessing" />
         </form>
         <p *ngIf="loadCredentialErrorMessage" class="text-danger">{{ loadCredentialErrorMessage }}</p>
     </div>
@@ -110,7 +106,7 @@
             saved credentials.
         </p>
         <form>
-            <app-form-item [info]="getPasswordFormItemInfo()" [(data)]="password"></app-form-item>
+            <app-form-item [info]="getPasswordFormItemInfo()" [(data)]="password" />
         </form>
     </div>
     <div class="modal-footer">

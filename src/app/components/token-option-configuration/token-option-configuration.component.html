@@ -1,5 +1,5 @@
 <div *ngIf="!configuration; else tokenOptionPanel" appCenter>
-    <app-canvas-loading-toast></app-canvas-loading-toast>
+    <app-canvas-loading-toast />
 </div>
 <ng-template #tokenOptionPanel>
     <ng-container *ngIf="configuration">
@@ -24,7 +24,7 @@
                 </button>
             </div>
             <div *ngFor="let group of configuration.tokenOptionGroups" class="mb-5">
-                <app-token-option-group-display [group]="group"></app-token-option-group-display>
+                <app-token-option-group-display [group]="group" />
             </div>
         </div>
         <ng-template #gridView>
@@ -45,7 +45,7 @@
                     class="flex-grow-1 overflow-auto"
                     [data]="gridViewData"
                     (columnChange)="onColumnChange($event)"
-                ></app-grid-view-display>
+                />
             </div>
         </ng-template>
     </ng-container>
