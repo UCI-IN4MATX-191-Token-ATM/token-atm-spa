@@ -19,7 +19,6 @@ import { ModalManagerService } from 'app/services/modal-manager.service';
 import type { DisplayedColumnsChangedEvent } from 'ag-grid-community';
 import { ExportRequestModalComponent } from '../export-request-modal/export-request-modal.component';
 import { filter, first, fromEvent } from 'rxjs';
-import { NgIf, NgFor } from '@angular/common';
 import { CenterDirective } from '../../directives/center.directive';
 import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
 import { TokenOptionGroupDisplayComponent } from '../token-option-group-display/token-option-group-display.component';
@@ -38,10 +37,8 @@ import { GridViewDisplayComponent } from '../grid-view-display/grid-view-display
         }
     ],
     imports: [
-        NgIf,
         CenterDirective,
         CanvasLoadingToastComponent,
-        NgFor,
         TokenOptionGroupDisplayComponent,
         GridViewDisplayComponent,
         CdkDropList,
