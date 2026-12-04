@@ -1,5 +1,6 @@
 <!-- https://getbootstrap.com/docs/4.0/components/card/#titles-text-and-links -->
-<div class="card" *ngIf="course" (click)="onSelectCourse()">
+@if (course) {
+<div class="card" (click)="onSelectCourse()">
     <div class="card-body">
         <h5
             class="card-title text-truncate"
@@ -17,3 +18,4 @@
         </h6>
     </div>
 </div>
+}

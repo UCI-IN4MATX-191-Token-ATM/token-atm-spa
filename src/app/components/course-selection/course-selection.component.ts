@@ -7,7 +7,7 @@ import { TokenATMConfigurationManagerService } from 'app/services/token-atm-conf
 import { DataConversionHelper } from 'app/utils/data-conversion-helper';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { CreateConfigurationModalComponent } from '../create-configuration-modal/create-configuration-modal.component';
-import { NgIf, NgFor } from '@angular/common';
+
 import { CenterDirective } from '../../directives/center.directive';
 import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
 import { FormItemComponent } from '../form-item/form-item.component';
@@ -17,7 +17,7 @@ import { CourseInfoItemComponent } from '../course-info-item/course-info-item.co
     selector: 'app-course-selection',
     templateUrl: './course-selection.component.html',
     styleUrls: ['./course-selection.component.sass'],
-    imports: [NgIf, CenterDirective, CanvasLoadingToastComponent, FormItemComponent, NgFor, CourseInfoItemComponent]
+    imports: [CenterDirective, CanvasLoadingToastComponent, FormItemComponent, CourseInfoItemComponent]
 })
 export class CourseSelectionComponent implements OnInit {
     private canvasService = inject<CanvasService>(CanvasService);

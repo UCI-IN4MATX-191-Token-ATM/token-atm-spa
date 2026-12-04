@@ -10,7 +10,7 @@ import { filter, firstValueFrom, takeUntil } from 'rxjs';
 import { v4 } from 'uuid';
 import { MatFormField, MatSelect, MatOption as MatOption_1, MatOptgroup } from '@angular/material/select';
 import { FormsModule } from '@angular/forms';
-import { NgIf, NgFor } from '@angular/common';
+
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -25,15 +25,13 @@ import { MatSelectSearchComponent } from 'ngx-mat-select-search';
         MatFormField,
         MatSelect,
         FormsModule,
-        NgIf,
         MatSlideToggle,
         MatIconButton,
         MatIcon,
         MatDivider,
         MatOption_1,
         MatSelectSearchComponent,
-        MatOptgroup,
-        NgFor
+        MatOptgroup
     ]
 })
 export class MultipleSelectionFieldComponent<T>

@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { BaseFormField } from 'app/utils/form-field/form-field';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-select-field',
     templateUrl: './select-field.component.html',
     styleUrls: ['./select-field.component.sass'],
-    imports: [NgIf, FormsModule, NgFor]
+    imports: [FormsModule]
 })
 export class SelectFieldComponent<T> extends BaseFormField<
     [T | undefined, [string, T][]],

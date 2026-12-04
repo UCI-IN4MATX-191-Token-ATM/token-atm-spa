@@ -6,13 +6,12 @@ import type { ExtractDest, ExtractSrc, ExtractVP, FormField } from 'app/utils/fo
 import type { FormFieldWrapper } from 'app/utils/form-field/form-field-wrapper';
 import { ForwardFormField } from 'app/utils/form-field/forward-form-field';
 import { format } from 'date-fns';
-import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-question-pro-validation-field',
     templateUrl: './question-pro-validation-field.component.html',
     styleUrls: ['./question-pro-validation-field.component.sass'],
-    imports: [NgIf]
+    imports: []
 })
 export class QuestionProValidationFieldComponent<
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

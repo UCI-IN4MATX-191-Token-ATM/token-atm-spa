@@ -1,11 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-confirmation-modal',
     templateUrl: './confirmation-modal.component.html',
     styleUrls: ['./confirmation-modal.component.sass'],
-    imports: [NgIf]
+    imports: []
 })
 export class ConfirmationModalComponent {
     @Input() message = '';

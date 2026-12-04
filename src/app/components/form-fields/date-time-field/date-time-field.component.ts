@@ -5,13 +5,12 @@ import formatInTimeZone from 'date-fns-tz/formatInTimeZone';
 import { BsDatepickerInputDirective, BsDatepickerDirective } from 'ngx-bootstrap/datepicker';
 import { TimepickerComponent } from 'ngx-bootstrap/timepicker';
 import { FormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-date-time-field',
     templateUrl: './date-time-field.component.html',
     styleUrls: ['./date-time-field.component.sass'],
-    imports: [BsDatepickerInputDirective, BsDatepickerDirective, TimepickerComponent, FormsModule, NgIf]
+    imports: [BsDatepickerInputDirective, BsDatepickerDirective, TimepickerComponent, FormsModule]
 })
 export class DateTimeFieldComponent extends BaseFormField<
     Date | [Date, string],

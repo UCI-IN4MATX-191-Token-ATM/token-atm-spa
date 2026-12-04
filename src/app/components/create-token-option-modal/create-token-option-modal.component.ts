@@ -7,14 +7,14 @@ import { CredentialManagerService } from 'app/services/credential-manager.servic
 import { ModalManagerService } from 'app/services/modal-manager.service';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { NgIf } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-create-token-option-modal',
     templateUrl: './create-token-option-modal.component.html',
     styleUrls: ['./create-token-option-modal.component.sass'],
-    imports: [NgIf, FormsModule]
+    imports: [FormsModule]
 })
 export class CreateTokenOptionModalComponent {
     private tokenOptionRegistry = inject<TokenOptionRegistry>(TokenOptionRegistry);

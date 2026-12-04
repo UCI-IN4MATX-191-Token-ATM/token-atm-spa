@@ -12,14 +12,14 @@ import { firstValueFrom } from 'rxjs';
 import { CredentialManagerService } from 'app/services/credential-manager.service';
 import { checkAndConfirmTokenATMLogPublished } from 'app/utils/reusable-modals';
 import { CenterDirective } from '../../directives/center.directive';
-import { NgIf } from '@angular/common';
+
 import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
 
 @Component({
     selector: 'app-request-process',
     templateUrl: './request-process.component.html',
     styleUrls: ['./request-process.component.sass'],
-    imports: [CenterDirective, NgIf, CanvasLoadingToastComponent]
+    imports: [CenterDirective, CanvasLoadingToastComponent]
 })
 export class RequestProcessComponent implements CourseConfigurable {
     private configurationManager = inject<TokenATMConfigurationManagerService>(TokenATMConfigurationManagerService);

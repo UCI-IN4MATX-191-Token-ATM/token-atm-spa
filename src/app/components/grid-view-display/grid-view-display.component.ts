@@ -9,7 +9,7 @@ import type {
 } from 'ag-grid-community';
 import type { GridViewData, GridViewDataPoint } from 'app/token-options/mixins/grid-view-data-source-mixin';
 import { format } from 'date-fns';
-import { NgIf } from '@angular/common';
+
 import { AgGridAngular } from 'ag-grid-angular';
 
 type AGGridDataSource = {
@@ -20,7 +20,7 @@ type AGGridDataSource = {
     selector: 'app-grid-view-display',
     templateUrl: './grid-view-display.component.html',
     styleUrls: ['./grid-view-display.component.sass'],
-    imports: [NgIf, AgGridAngular]
+    imports: [AgGridAngular]
 })
 export class GridViewDisplayComponent {
     gridViewColDef?: ColDef<AGGridDataSource, GridViewDataPoint['value']>[];

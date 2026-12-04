@@ -10,26 +10,26 @@
                 (valueChange)="onSelectValueChange($event)"
             >
                 <div class="d-flex align-items-center">
-                    <button *ngIf="copyPasteHandler" mat-icon-button title="Copy" class="ms-auto" (click)="onCopy()">
+                    @if (copyPasteHandler) {
+                    <button mat-icon-button title="Copy" class="ms-auto" (click)="onCopy()">
                         <mat-icon>content_copy</mat-icon>
                     </button>
-                    <button
-                        *ngIf="copyPasteHandler"
-                        mat-icon-button
-                        title="Paste"
-                        (click)="onPaste()"
-                        [disabled]="isReadOnly"
-                    >
+                    } @if (copyPasteHandler) {
+                    <button mat-icon-button title="Paste" (click)="onPaste()" [disabled]="isReadOnly">
                         <mat-icon>content_paste</mat-icon>
                     </button>
+                    }
                 </div>
-                <mat-divider *ngIf="copyPasteHandler" class="m-1" />
+                @if (copyPasteHandler) {
+                <mat-divider class="m-1" />
+                }
                 <mat-option>
                     <ngx-mat-select-search [(ngModel)]="filterText" placeholderLabel="" />
                 </mat-option>
-                <mat-option *ngIf="allowUnselect" [disabled]="isReadOnly">Click to unselect</mat-option>
+                @if (allowUnselect) {
+                <mat-option [disabled]="isReadOnly">Click to unselect</mat-option>
+                } @if (invalidOption) {
                 <mat-optgroup
-                    *ngIf="invalidOption"
                     label="Invalid Selection"
                     class="warn-color"
                     [hidden]="!isInvalidOptionFiltered"
@@ -43,21 +43,22 @@
                         {{ optionRenderer(invalidOption) }}
                     </mat-option>
                 </mat-optgroup>
-                <mat-divider *ngIf="isInvalidOptionFiltered" class="m-1" />
-                <mat-option
-                    *ngFor="let option of validOptions; let i = index"
-                    [value]="option"
-                    [hidden]="!filteredValidOptionIndices.has(i)"
-                    [disabled]="isReadOnly"
-                >
+                } @if (isInvalidOptionFiltered) {
+                <mat-divider class="m-1" />
+                } @for (option of validOptions; track option; let i = $index) {
+                <mat-option [value]="option" [hidden]="!filteredValidOptionIndices.has(i)" [disabled]="isReadOnly">
                     {{ optionRenderer(option) }}
                 </mat-option>
+                }
             </mat-select>
         </mat-form-field>
         <button type="button" class="btn btn-outline-dark ms-2" [disabled]="isProcessing" (click)="refreshOptions()">
             <i class="bi bi-arrow-clockwise"></i>
         </button>
     </div>
-    <p *ngIf="isProcessing">Loading...</p>
-    <p *ngIf="errorMessage" class="text-danger">{{ errorMessage }}</p>
+    @if (isProcessing) {
+    <p>Loading...</p>
+    } @if (errorMessage) {
+    <p class="text-danger">{{ errorMessage }}</p>
+    }
 </div>

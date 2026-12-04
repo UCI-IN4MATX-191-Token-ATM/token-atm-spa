@@ -1,5 +1,5 @@
+@if (gridViewData && gridViewColDef) {
 <ag-grid-angular
-    *ngIf="gridViewData && gridViewColDef"
     class="ag-theme-alpine w-100 h-100"
     [rowData]="gridViewData"
     [columnDefs]="gridViewColDef"
@@ -7,3 +7,4 @@
     (firstDataRendered)="onFirstDataRendered($event)"
     (displayedColumnsChanged)="columnChange.emit($event)"
 />
+}

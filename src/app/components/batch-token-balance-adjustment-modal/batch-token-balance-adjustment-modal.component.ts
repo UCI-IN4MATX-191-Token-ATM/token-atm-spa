@@ -8,7 +8,6 @@ import type { BsModalRef } from 'ngx-bootstrap/modal';
 import type { ParseResult } from 'papaparse';
 import { type AbstractControl, Validators, FormsModule } from '@angular/forms';
 import { CSVsService } from 'app/services/csvs.service';
-import { NgIf, NgFor } from '@angular/common';
 
 type PreviewColumnsIndex = {
     email?: number;
@@ -25,7 +24,7 @@ type MandatoryColumns = {
     selector: 'app-batch-token-balance-adjustment-modal',
     templateUrl: './batch-token-balance-adjustment-modal.component.html',
     styleUrls: ['./batch-token-balance-adjustment-modal.component.sass'],
-    imports: [NgIf, FormsModule, NgFor]
+    imports: [FormsModule]
 })
 export class BatchTokenBalanceAdjustmentModalComponent implements OnDestroy {
     private managerService = inject<StudentRecordManagerService>(StudentRecordManagerService);

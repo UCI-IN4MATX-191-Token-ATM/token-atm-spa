@@ -40,7 +40,6 @@ import type { QuestionProSurveyMixinData } from 'app/token-options/mixins/questi
 import { isEqual } from 'lodash';
 import { DataConversionHelper } from 'app/utils/data-conversion-helper';
 import { ErrorMessageFieldComponent } from 'app/components/form-fields/error-message-field/error-message-field.component';
-import { NgIf } from '@angular/common';
 
 type SurveyData = Pick<EarnByQuestionProSurveyTokenOptionData, 'surveyId' | 'surveyName'>;
 type SurveyResponseField = Pick<EarnByQuestionProSurveyTokenOptionData, 'responseField'>;
@@ -53,8 +52,8 @@ type LazyQuestionProSurveyMixinData = {
 @Component({
     selector: 'app-earn-by-question-pro-survey-form-field',
     template:
-        '<div [hidden]="survey?.data === undefined"><ng-container #container /></div><p *ngIf="survey?.data === undefined">Please select a QuestionPro survey first.</p>',
-    imports: [NgIf]
+        '<div [hidden]="survey?.data === undefined"><ng-container #container /></div>@if (survey?.data === undefined) {<p>Please select a QuestionPro survey first.</p>}',
+    imports: []
 })
 export class EarnByQuestionProSurveyFormFieldComponent
     extends BaseFormField<QuestionProSurveyMixinData | undefined, LazyQuestionProSurveyMixinData, unknown>

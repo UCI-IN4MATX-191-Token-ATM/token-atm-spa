@@ -21,7 +21,7 @@ import { OptionalCredentialManagementComponent } from '../optional-credential-ma
 import { CredentialManagerService } from 'app/services/credential-manager.service';
 import { CenterDirective } from '../../directives/center.directive';
 import { FormsModule } from '@angular/forms';
-import { NgFor, NgIf } from '@angular/common';
+
 import { FormItemComponent } from '../form-item/form-item.component';
 
 type CanvasCredentialAttributes = keyof CanvasCredential;
@@ -34,7 +34,7 @@ type CanvasCredentialFormItemInfoMap = {
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.sass'],
-    imports: [CenterDirective, FormsModule, NgFor, FormItemComponent, NgIf]
+    imports: [CenterDirective, FormsModule, FormItemComponent]
 })
 export class LoginComponent implements AfterViewInit {
     private canvasService = inject<CanvasService>(CanvasService);

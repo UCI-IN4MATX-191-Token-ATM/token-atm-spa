@@ -12,13 +12,12 @@ import type { FormField } from 'app/utils/form-field/form-field';
 import { actionNeededTemplate } from 'app/utils/string-templates';
 import type { BsModalRef } from 'ngx-bootstrap/modal';
 import { firstValueFrom } from 'rxjs';
-import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-token-option-management',
     templateUrl: './token-option-management.component.html',
     styleUrls: ['./token-option-management.component.sass'],
-    imports: [NgIf]
+    imports: []
 })
 export class TokenOptionManagementComponent implements OnInit {
     private configurationManagerService = inject<TokenATMConfigurationManagerService>(
