@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { BaseDirectFormField } from 'app/utils/form-field/direct-form-field';
 import { v4 } from 'uuid';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-number-input-field',
     templateUrl: './number-input-field.component.html',
-    styleUrls: ['./number-input-field.component.sass']
+    styleUrls: ['./number-input-field.component.sass'],
+    imports: [FormsModule]
 })
 export class NumberInputFieldComponent extends BaseDirectFormField<number, [NumberInputFieldComponent, number]> {
     fieldId = v4();

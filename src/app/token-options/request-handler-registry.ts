@@ -1,4 +1,4 @@
-import { Inject, Injectable, InjectionToken, Optional, type Type } from '@angular/core';
+import { Injectable, InjectionToken, type Type, inject } from '@angular/core';
 import type { ProcessedRequest } from 'app/data/processed-request';
 import type { StudentRecord } from 'app/data/student-record';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
@@ -52,7 +52,9 @@ export const REQUEST_HANDLER_INJECT_TOKEN = new InjectionToken<GenericRequestHan
 export class RequestHandlerRegistry {
     private _requestHandlersMap = new Map<string, GenericRequestHandler>();
 
-    constructor(@Optional() @Inject(REQUEST_HANDLER_INJECT_TOKEN) requestHandlers?: GenericRequestHandler[]) {
+    constructor() {
+        const requestHandlers = inject(REQUEST_HANDLER_INJECT_TOKEN, { optional: true });
+
         if (requestHandlers)
             requestHandlers.forEach((handler) => {
                 this._requestHandlersMap.set(handler.type, handler);

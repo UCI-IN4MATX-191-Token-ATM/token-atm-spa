@@ -1,4 +1,4 @@
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { ModalManagerService } from 'app/services/modal-manager.service';
 import { TokenATMConfigurationManagerService } from 'app/services/token-atm-configuration-manager.service';
 import type { TokenOption } from 'app/token-options/token-option';
@@ -10,23 +10,26 @@ import { actionNeededTemplate } from 'app/utils/string-templates';
 import { ExportRequestModalComponent } from '../export-request-modal/export-request-modal.component';
 import { CredentialManagerService } from 'app/services/credential-manager.service';
 
+import { BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective } from 'ngx-bootstrap/dropdown';
+import { CountAndNounPipe } from '../../utils/pluralize';
+
 @Component({
     selector: 'app-token-option-display',
     templateUrl: './token-option-display.component.html',
-    styleUrls: ['./token-option-display.component.sass']
+    styleUrls: ['./token-option-display.component.sass'],
+    imports: [BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective, CountAndNounPipe]
 })
 export class TokenOptionDisplayComponent {
+    private modalService = inject<BsModalService>(BsModalService);
+    private tokenOptionRegistry = inject<TokenOptionRegistry>(TokenOptionRegistry);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private credentialManagerService = inject<CredentialManagerService>(CredentialManagerService);
+
     hoverFocus = false;
     @Input() option?: TokenOption;
-
-    constructor(
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(TokenOptionRegistry) private tokenOptionRegistry: TokenOptionRegistry,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(CredentialManagerService) private credentialManagerService: CredentialManagerService
-    ) {}
 
     getAbsValue(value: number): number {
         return Math.abs(value);

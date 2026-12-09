@@ -1,24 +1,11 @@
 <div class="modal-header d-block">
     <div class="d-flex align-items-center">
         <h4 class="modal-title me-auto">{{ (isEditing ? 'Edit' : 'Create') + ' Token Option' }}</h4>
-        <button
-            *ngIf="isEditing"
-            type="button"
-            class="btn btn-danger mx-2"
-            (click)="onDelete()"
-            [disabled]="isProcessing"
-        >
-            Delete
-        </button>
-        <button
-            *ngIf="isEditing && this.isReadOnly"
-            type="button"
-            class="btn btn-primary mx-2"
-            (click)="onEdit()"
-            [disabled]="isProcessing"
-        >
-            Edit
-        </button>
+        @if (isEditing) {
+        <button type="button" class="btn btn-danger mx-2" (click)="onDelete()" [disabled]="isProcessing">Delete</button>
+        } @if (isEditing && this.isReadOnly) {
+        <button type="button" class="btn btn-primary mx-2" (click)="onEdit()" [disabled]="isProcessing">Edit</button>
+        }
         <button
             type="button"
             class="btn-close close mx-2"
@@ -32,11 +19,13 @@
 </div>
 <div class="modal-body">
     <p>Type: {{ typeName }}</p>
-    <p *ngIf="isMissingCredentials && !isReadOnly" class="text-danger">
+    @if (isMissingCredentials && !isReadOnly) {
+    <p class="text-danger">
         Warning: no change (including editing or creating) could be saved because there are missing credentials.
     </p>
+    }
     <div style="max-height: 65vh; overflow-y: auto">
-        <ng-template #tokenOptionField></ng-template>
+        <ng-template #tokenOptionField />
     </div>
 </div>
 <div class="modal-footer">

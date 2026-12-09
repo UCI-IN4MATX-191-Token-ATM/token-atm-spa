@@ -1,4 +1,4 @@
-import { Component, EnvironmentInjector, Inject, Input, type OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, EnvironmentInjector, Input, type OnInit, ViewChild, ViewContainerRef, inject } from '@angular/core';
 import type { TokenATMCredentials } from 'app/data/token-atm-credentials';
 import type { CredentialHandler } from 'app/services/credential-manager.service';
 import { ModalManagerService } from 'app/services/modal-manager.service';
@@ -11,6 +11,9 @@ import type { BsModalRef } from 'ngx-bootstrap/modal';
     styleUrls: ['./optional-credential-management.component.sass']
 })
 export class OptionalCredentialManagementComponent<K extends object> implements OnInit {
+    private environmentInjector = inject<EnvironmentInjector>(EnvironmentInjector);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+
     @Input() handler?: CredentialHandler<K>;
     @Input() credentials?: TokenATMCredentials;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -18,11 +21,6 @@ export class OptionalCredentialManagementComponent<K extends object> implements 
     private _isProcessing = false;
     @Input() modalRef?: BsModalRef<unknown>;
     @ViewChild('credentialField', { static: true, read: ViewContainerRef }) credentialFieldContainer?: ViewContainerRef;
-
-    constructor(
-        @Inject(EnvironmentInjector) private environmentInjector: EnvironmentInjector,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService
-    ) {}
 
     get credentialDescriptiveName(): string {
         return this.handler?.descriptiveName ?? '';

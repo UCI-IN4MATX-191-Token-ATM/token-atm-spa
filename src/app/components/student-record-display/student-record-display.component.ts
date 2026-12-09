@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { ProcessedRequest } from 'app/data/processed-request';
 import type { Student } from 'app/data/student';
 import type { StudentRecord } from 'app/data/student-record';
@@ -11,26 +11,31 @@ import { format } from 'date-fns';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { PickTokenOptionModalComponent } from '../pick-token-option-modal/pick-token-option-modal.component';
 
+import { CenterDirective } from '../../directives/center.directive';
+import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
+import { TooltipDirective } from 'ngx-bootstrap/tooltip';
+import { FormsModule } from '@angular/forms';
+import { CountAndNounPipe } from '../../utils/pluralize';
+
 @Component({
     selector: 'app-student-record-display',
     templateUrl: './student-record-display.component.html',
-    styleUrls: ['./student-record-display.component.sass']
+    styleUrls: ['./student-record-display.component.sass'],
+    imports: [CenterDirective, CanvasLoadingToastComponent, TooltipDirective, FormsModule, CountAndNounPipe]
 })
 export class StudentRecordDisplayComponent {
+    private recordManagerService = inject<StudentRecordManagerService>(StudentRecordManagerService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private modalService = inject<BsModalService>(BsModalService);
+    private tokenOptionRegistry = inject<TokenOptionRegistry>(TokenOptionRegistry);
+
     configuration?: TokenATMConfiguration;
     student?: Student;
     studentRecord?: StudentRecord;
     tokenAdjustmentCount = 0;
     tokenAdjustmentMessage = '';
-    @Output() goBack = new EventEmitter<void>();
+    readonly goBack = output<void>();
     logPublished = false;
-
-    constructor(
-        @Inject(StudentRecordManagerService) private recordManagerService: StudentRecordManagerService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(TokenOptionRegistry) private tokenOptionRegistry: TokenOptionRegistry
-    ) {}
 
     public async configureStudent(
         configuration: TokenATMConfiguration,
@@ -124,7 +129,7 @@ export class StudentRecordDisplayComponent {
     }
 
     onGoBack(): void {
-        this.goBack.next();
+        this.goBack.emit();
     }
 
     get processedRequests(): ProcessedRequest[] | undefined {

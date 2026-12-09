@@ -1,4 +1,4 @@
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { ModalManagerService } from 'app/services/modal-manager.service';
@@ -7,6 +7,8 @@ import type { TokenOption } from 'app/token-options/token-option';
 import { countAndNoun } from 'app/utils/pluralize';
 import { actionNeededTemplate } from 'app/utils/string-templates';
 import type { BsModalRef } from 'ngx-bootstrap/modal';
+import { KeyValuePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 enum MoveOperation {
     TO_THE_TOP = 'To the top of ...',
@@ -18,9 +20,15 @@ enum MoveOperation {
 @Component({
     selector: 'app-move-token-option-modal',
     templateUrl: './move-token-option-modal.component.html',
-    styleUrls: ['./move-token-option-modal.component.sass']
+    styleUrls: ['./move-token-option-modal.component.sass'],
+    imports: [FormsModule, KeyValuePipe]
 })
 export class MoveTokenOptionModalComponent {
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+
     isProcessing = false;
     @Input() configuration?: TokenATMConfiguration;
     @Input() srcOption?: TokenOption;
@@ -31,12 +39,6 @@ export class MoveTokenOptionModalComponent {
 
     moveOperations = MoveOperation;
     selectedOperation: MoveOperation = MoveOperation.TO_THE_TOP;
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService
-    ) {}
 
     onCancel() {
         this.modalRef?.hide();

@@ -9,7 +9,7 @@ import {
     tokenOptionValidationWrapper
 } from '../token-option-field-component-factory';
 import { TokenOptionGroup } from 'app/data/token-option-group';
-import { Injectable, type EnvironmentInjector, type ViewContainerRef, Inject, createComponent } from '@angular/core';
+import { Injectable, type EnvironmentInjector, type ViewContainerRef, createComponent, inject } from '@angular/core';
 import type { FormField } from 'app/utils/form-field/form-field';
 import {
     SpendForAdditionalPointsTokenOptionDataDef,
@@ -27,9 +27,7 @@ import type { AssignmentGroup } from 'app/data/assignment-group';
 
 @Injectable()
 export class SpendForAdditionalPointsTokenOptionFieldComponentFactory extends TokenOptionFieldComponentFactory<SpendForAdditionalPointsTokenOption> {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {
-        super();
-    }
+    private canvasService = inject<CanvasService>(CanvasService);
 
     public create(environmentInjector: EnvironmentInjector): [
         (viewContainerRef: ViewContainerRef) => void,

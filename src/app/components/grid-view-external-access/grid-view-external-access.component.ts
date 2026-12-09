@@ -1,14 +1,19 @@
-import { Component, Inject, type OnDestroy } from '@angular/core';
+import { Component, type OnDestroy, inject } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import type { GridViewData } from 'app/token-options/mixins/grid-view-data-source-mixin';
 import type { Subscription } from 'rxjs';
 
+import { GridViewDisplayComponent } from '../grid-view-display/grid-view-display.component';
+
 @Component({
     selector: 'app-grid-view-external-access',
     templateUrl: './grid-view-external-access.component.html',
-    styleUrls: ['./grid-view-external-access.component.sass']
+    styleUrls: ['./grid-view-external-access.component.sass'],
+    imports: [GridViewDisplayComponent]
 })
 export class GridViewExternalAccessComponent implements OnDestroy {
+    private router = inject<Router>(Router);
+
     private isListenerActive = false;
     data?: [GridViewData[], string[]];
     subscription?: Subscription;
@@ -26,7 +31,7 @@ export class GridViewExternalAccessComponent implements OnDestroy {
         this.isListenerActive = false;
     };
 
-    constructor(@Inject(Router) private router: Router) {
+    constructor() {
         this.subscription = this.router.events.subscribe((event) => {
             if (!(event instanceof NavigationEnd)) return;
             if (!(event.url == '/grid-view')) return;

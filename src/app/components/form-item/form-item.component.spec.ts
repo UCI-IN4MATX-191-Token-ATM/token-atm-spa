@@ -11,8 +11,7 @@ describe('FormItemComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [FormItemComponent],
-            imports: [FormsModule]
+            imports: [FormsModule, FormItemComponent]
         }).compileComponents();
 
         fixture = TestBed.createComponent(FormItemComponent);

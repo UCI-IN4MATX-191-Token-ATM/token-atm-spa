@@ -1,6 +1,24 @@
-<div *ngIf="!course; else configurationPanel" appCenter>
-    <app-canvas-loading-toast></app-canvas-loading-toast>
+@if (!course) {
+<div appCenter>
+    <app-canvas-loading-toast />
 </div>
+} @else {
+<div appCenter class="flex-column">
+    <button class="btn btn-primary my-3" (click)="onCreateTestingConfiguration()" [disabled]="isProcessing">
+        Create Testing Configuration
+    </button>
+    <button class="btn btn-primary my-3" (click)="onEditConfigurationMetadata()" [disabled]="isProcessing">
+        Edit Initial Setup Information (e.g., Canvas Module Suffix and Token ATM Log Assignment Description)
+    </button>
+    <button class="btn btn-danger my-3" (click)="onDeleteAll()" [disabled]="isProcessing">
+        Delete All Token-ATM related content
+    </button>
+    <button class="btn btn-danger my-3" (click)="onResetContent()" [disabled]="isProcessing">Reset Token ATM</button>
+    <button class="btn btn-danger my-3" (click)="onMigrate()" [disabled]="isProcessing">
+        Migrate Token ATM after a Course Copy/Import
+    </button>
+</div>
+}
 <ng-template #configurationPanel>
     <div appCenter class="flex-column">
         <button class="btn btn-primary my-3" (click)="onCreateTestingConfiguration()" [disabled]="isProcessing">

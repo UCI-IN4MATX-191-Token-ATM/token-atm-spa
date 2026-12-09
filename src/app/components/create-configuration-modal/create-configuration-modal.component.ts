@@ -1,4 +1,4 @@
-import { Component, EnvironmentInjector, Inject, Input, type OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, EnvironmentInjector, Input, type OnInit, ViewChild, ViewContainerRef, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import { TokenATMConfigurationManagerService } from 'app/services/token-atm-configuration-manager.service';
 import { StringInputFieldComponent } from '../form-fields/string-input-field/string-input-field.component';
@@ -12,6 +12,11 @@ import { createFieldComponentWithLabel } from 'app/token-options/token-option-fi
     styleUrls: ['./create-configuration-modal.component.sass']
 })
 export class CreateConfigurationModalComponent implements OnInit {
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private environmentInjector = inject<EnvironmentInjector>(EnvironmentInjector);
+
     private _isProcessing = false;
     @Input() onResolve?: (result: boolean) => void;
     @Input() course?: Course;
@@ -19,12 +24,6 @@ export class CreateConfigurationModalComponent implements OnInit {
     @ViewChild('container', { read: ViewContainerRef, static: true }) container?: ViewContainerRef;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     field?: FormField<Course, [string, string], any>;
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(EnvironmentInjector) private environmentInjector: EnvironmentInjector
-    ) {}
 
     ngOnInit(): void {
         if (!this.course || !this.container) throw new Error('Failed to initialize create configuration modal'); // TODO: Double check phrasing

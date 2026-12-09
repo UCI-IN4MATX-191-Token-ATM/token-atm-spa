@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Input, type OnDestroy } from '@angular/core';
+import { Component, EventEmitter, Input, type OnDestroy, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ErrorSerializer } from 'app/utils/error-serializer';
 import { BaseFormField, type ObservableFormField } from 'app/utils/form-field/form-field';
@@ -6,11 +6,29 @@ import type { FormFieldCopyPasteHandler } from 'app/utils/form-field/form-field-
 import { isEqual } from 'lodash';
 import { filter, firstValueFrom, Subject, takeUntil } from 'rxjs';
 import { v4 } from 'uuid';
+import { MatFormField, MatSelect, MatOption, MatOptgroup } from '@angular/material/select';
+import { FormsModule } from '@angular/forms';
+
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatDivider } from '@angular/material/divider';
+import { MatSelectSearchComponent } from 'ngx-mat-select-search';
 
 @Component({
     selector: 'app-single-selection-field',
     templateUrl: './single-selection-field.component.html',
-    styleUrls: ['./single-selection-field.component.sass']
+    styleUrls: ['./single-selection-field.component.sass'],
+    imports: [
+        MatFormField,
+        MatSelect,
+        FormsModule,
+        MatIconButton,
+        MatIcon,
+        MatDivider,
+        MatOption,
+        MatSelectSearchComponent,
+        MatOptgroup
+    ]
 })
 export class SingleSelectionFieldComponent<T>
     extends BaseFormField<
@@ -20,6 +38,8 @@ export class SingleSelectionFieldComponent<T>
     >
     implements OnDestroy, ObservableFormField<T | undefined>
 {
+    private snackBar = inject<MatSnackBar>(MatSnackBar);
+
     @Input() optionRenderer: (value: T) => string = (v) => (v as object).toString();
     @Input() isEqual: (a: T, b: T) => boolean = isEqual;
     @Input() allowUnselect = false;
@@ -43,10 +63,6 @@ export class SingleSelectionFieldComponent<T>
     private optionFactory?: () => Promise<T[]>;
 
     _onDestroy$ = new EventEmitter<void>();
-
-    constructor(@Inject(MatSnackBar) private snackBar: MatSnackBar) {
-        super();
-    }
 
     public get isProcessing(): boolean {
         return this.srcValueTaskCnt != 0;

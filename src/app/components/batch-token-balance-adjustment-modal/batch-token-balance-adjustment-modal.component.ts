@@ -1,4 +1,4 @@
-import { Component, Inject, Input, type OnDestroy } from '@angular/core';
+import { Component, Input, type OnDestroy, inject } from '@angular/core';
 import { ProcessedRequest } from 'app/data/processed-request';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import { CanvasService } from 'app/services/canvas.service';
@@ -6,7 +6,7 @@ import { StudentRecordManagerService } from 'app/services/student-record-manager
 import { countAndNoun } from 'app/utils/pluralize';
 import type { BsModalRef } from 'ngx-bootstrap/modal';
 import type { ParseResult } from 'papaparse';
-import { type AbstractControl, Validators } from '@angular/forms';
+import { type AbstractControl, Validators, FormsModule } from '@angular/forms';
 import { CSVsService } from 'app/services/csvs.service';
 
 type PreviewColumnsIndex = {
@@ -23,9 +23,14 @@ type MandatoryColumns = {
 @Component({
     selector: 'app-batch-token-balance-adjustment-modal',
     templateUrl: './batch-token-balance-adjustment-modal.component.html',
-    styleUrls: ['./batch-token-balance-adjustment-modal.component.sass']
+    styleUrls: ['./batch-token-balance-adjustment-modal.component.sass'],
+    imports: [FormsModule]
 })
 export class BatchTokenBalanceAdjustmentModalComponent implements OnDestroy {
+    private managerService = inject<StudentRecordManagerService>(StudentRecordManagerService);
+    private canvasService = inject<CanvasService>(CanvasService);
+    private csvService = inject<CSVsService>(CSVsService);
+
     isProcessing = false;
     @Input() configuration?: TokenATMConfiguration;
     modalRef?: BsModalRef<unknown>;
@@ -51,12 +56,6 @@ export class BatchTokenBalanceAdjustmentModalComponent implements OnDestroy {
     columnsUsed?: MandatoryColumns;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     firstResult?: string[] | any;
-
-    constructor(
-        @Inject(StudentRecordManagerService) private managerService: StudentRecordManagerService,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(CSVsService) private csvService: CSVsService
-    ) {}
 
     async onSelectFile(event: Event) {
         this.isProcessing = true;

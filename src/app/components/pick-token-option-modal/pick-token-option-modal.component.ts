@@ -3,10 +3,13 @@ import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import type { TokenOptionGroup } from 'app/data/token-option-group';
 import type { TokenOption } from 'app/token-options/token-option';
 
+import { FormsModule } from '@angular/forms';
+
 @Component({
     selector: 'app-pick-token-option-modal',
     templateUrl: './pick-token-option-modal.component.html',
-    styleUrls: ['./pick-token-option-modal.component.sass']
+    styleUrls: ['./pick-token-option-modal.component.sass'],
+    imports: [FormsModule]
 })
 export class PickTokenOptionModalComponent {
     @Input() configuration?: TokenATMConfiguration;

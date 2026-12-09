@@ -1,4 +1,4 @@
-import { Injectable, type EnvironmentInjector, type ViewContainerRef, Inject } from '@angular/core';
+import { Injectable, type EnvironmentInjector, type ViewContainerRef, inject } from '@angular/core';
 import { ErrorMessageFieldComponent } from 'app/components/form-fields/error-message-field/error-message-field.component';
 import { StringInputFieldComponent } from 'app/components/form-fields/string-input-field/string-input-field.component';
 import type { TokenATMCredentials } from 'app/data/token-atm-credentials';
@@ -18,12 +18,12 @@ const QUALTRICS_CREDENTIAL_KEY = 'qualtrics';
 @RegisterCredentialHandler
 @Injectable()
 export class QualtricsCredentialHandler implements CredentialHandler<QualtricsCredential> {
+    private qualtricsService = inject<QualtricsService>(QualtricsService);
+
     readonly key = QUALTRICS_CREDENTIAL_KEY;
     readonly descriptiveName = 'Qualtrics';
     readonly documentLink =
         'https://docs.google.com/document/d/1H4cvBXV7wwVp1IA2squ0mtrug5HkDVlBf4qKhh1o_vQ/preview?rm=embedded';
-
-    constructor(@Inject(QualtricsService) private qualtricsService: QualtricsService) {}
 
     public has(credentials: TokenATMCredentials): boolean {
         return this.key in credentials && credentials[this.key] !== undefined;

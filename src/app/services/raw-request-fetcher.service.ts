@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { QuizSubmissionDetail } from 'app/data/quiz-submission-detail';
 import type { Student } from 'app/data/student';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
@@ -9,7 +9,7 @@ import { CanvasService } from './canvas.service';
     providedIn: 'root'
 })
 export class RawRequestFetcherService {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {}
+    private canvasService = inject<CanvasService>(CanvasService);
 
     public async fetchRawRequest(
         configuration: TokenATMConfiguration,

@@ -1,71 +1,72 @@
-<ng-container *ngIf="group">
-    <div
-        class="d-flex border border-secondary border-2 rounded align-items-center"
-        (mouseenter)="hovering = true"
-        (mouseleave)="hovering = false"
-    >
-        <div class="d-inline flex-grow-1 mx-2" (click)="isCollapsed = !isCollapsed">
-            <i class="bi" [class.bi-caret-down-fill]="!isCollapsed" [class.bi-caret-right-fill]="isCollapsed"></i>
-            <span class="fs-3">{{ group.name }}</span>
-        </div>
-        <ng-container>
-            <span
-                class="bi fs-5 mx-3 is-link"
-                [class.bi-check-circle]="group.isPublished"
-                [class.bi-slash-circle]="!group.isPublished"
-                (click)="group.isPublished ? onUnpublishGroup() : onPublishGroup()"
-            ></span>
-            <div
-                [title]="
-                    group.isFull
-                        ? 'Group is full (there cannot be more than ' +
-                          tokenOptionGroupMaxSize.toString() +
-                          ' token options in a group)'
-                        : 'Add a new token option to this group'
-                "
-            >
-                <button
-                    type="button"
-                    class="btn btn-outline-success mx-3 border-0"
-                    (click)="onCreateTokenOption()"
-                    [disabled]="group.isFull ? 'disabled' : undefined"
-                >
-                    <span class="bi bi-plus-circle fs-5"></span>
-                </button>
-            </div>
-            <div class="btn-group" dropdown>
-                <span class="bi bi-three-dots-vertical fs-5 mx-3 is-link" dropdownToggle></span>
-                <ul class="dropdown-menu dropdown-menu-right border-dark text-center px-2" *dropdownMenu>
-                    <li class="is-link" (click)="onEditGroup()">
-                        <span class="text-nowrap"><i class="bi bi-pencil-fill me-2"></i>Edit</span>
-                    </li>
-                    <li class="divider dropdown-divider"></li>
-                    <li class="is-link" (click)="onExportProcessedRequests()">
-                        <span class="text-nowrap"
-                            ><i class="bi bi-box-arrow-up-right me-2"></i>Export Processed Requests</span
-                        >
-                    </li>
-                    <li class="divider dropdown-divider"></li>
-                    <li class="is-link" (click)="onDeleteGroup()">
-                        <span class="text-danger text-nowrap"><i class="bi bi-trash-fill me-2"></i>Delete</span>
-                    </li>
-                </ul>
-            </div>
-        </ng-container>
+@if (group) {
+<div
+    class="d-flex border border-secondary border-2 rounded align-items-center"
+    (mouseenter)="hovering = true"
+    (mouseleave)="hovering = false"
+>
+    <div class="d-inline flex-grow-1 mx-2" (click)="isCollapsed = !isCollapsed">
+        <i class="bi" [class.bi-caret-down-fill]="!isCollapsed" [class.bi-caret-right-fill]="isCollapsed"></i>
+        <span class="fs-3">{{ group.name }}</span>
     </div>
-    <div [collapse]="isCollapsed" [isAnimated]="true" class="mx-2 border border-dark rounded disable-top-border">
-        <ng-container *ngIf="group.tokenOptions.length > 0; else emptyPrompt">
-            <ul class="list-group list-group-flush m-1">
-                <li class="list-group-item" *ngFor="let option of group.tokenOptions">
-                    <app-token-option-display [option]="option"></app-token-option-display>
+    <ng-container>
+        <span
+            class="bi fs-5 mx-3 is-link"
+            [class.bi-check-circle]="group.isPublished"
+            [class.bi-slash-circle]="!group.isPublished"
+            (click)="group.isPublished ? onUnpublishGroup() : onPublishGroup()"
+        ></span>
+        <div
+            [title]="
+                group.isFull
+                    ? 'Group is full (there cannot be more than ' +
+                      tokenOptionGroupMaxSize.toString() +
+                      ' token options in a group)'
+                    : 'Add a new token option to this group'
+            "
+        >
+            <button
+                type="button"
+                class="btn btn-outline-success mx-3 border-0"
+                (click)="onCreateTokenOption()"
+                [disabled]="group.isFull ? 'disabled' : undefined"
+            >
+                <span class="bi bi-plus-circle fs-5"></span>
+            </button>
+        </div>
+        <div class="btn-group" dropdown>
+            <span class="bi bi-three-dots-vertical fs-5 mx-3 is-link" dropdownToggle></span>
+            <ul class="dropdown-menu dropdown-menu-right border-dark text-center px-2" *dropdownMenu>
+                <li class="is-link" (click)="onEditGroup()">
+                    <span class="text-nowrap"><i class="bi bi-pencil-fill me-2"></i>Edit</span>
+                </li>
+                <li class="divider dropdown-divider"></li>
+                <li class="is-link" (click)="onExportProcessedRequests()">
+                    <span class="text-nowrap"
+                        ><i class="bi bi-box-arrow-up-right me-2"></i>Export Processed Requests</span
+                    >
+                </li>
+                <li class="divider dropdown-divider"></li>
+                <li class="is-link" (click)="onDeleteGroup()">
+                    <span class="text-danger text-nowrap"><i class="bi bi-trash-fill me-2"></i>Delete</span>
                 </li>
             </ul>
-        </ng-container>
-        <ng-template #emptyPrompt>
-            <p class="text-center">
-                No token options here. Click <span class="bi bi-plus-circle text-success"></span> on the top-right
-                corner of the token option group to create new token options.
-            </p>
-        </ng-template>
-    </div>
-</ng-container>
+        </div>
+    </ng-container>
+</div>
+<div [collapse]="isCollapsed" [isAnimated]="true" class="mx-2 border border-dark rounded disable-top-border">
+    @if (group.tokenOptions.length > 0) {
+    <ul class="list-group list-group-flush m-1">
+        @for (option of group.tokenOptions; track option.id) {
+        <li class="list-group-item">
+            <app-token-option-display [option]="option" />
+        </li>
+        }
+    </ul>
+    } @else {
+    <p class="text-center">
+        No token options here. Click <span class="bi bi-plus-circle text-success"></span> on the top-right corner of the
+        token option group to create new token options.
+    </p>
+    }
+</div>
+}

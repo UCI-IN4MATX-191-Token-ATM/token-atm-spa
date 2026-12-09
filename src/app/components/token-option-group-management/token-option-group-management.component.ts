@@ -1,4 +1,4 @@
-import { Component, EnvironmentInjector, Inject, Input, type OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, EnvironmentInjector, Input, type OnInit, ViewChild, ViewContainerRef, inject } from '@angular/core';
 import { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { TokenATMConfigurationManagerService } from 'app/services/token-atm-configuration-manager.service';
@@ -15,6 +15,9 @@ import type { FormField } from 'app/utils/form-field/form-field';
     styleUrls: ['./token-option-group-management.component.sass']
 })
 export class TokenOptionGroupManagementComponent implements OnInit {
+    private managerService = inject<TokenATMConfigurationManagerService>(TokenATMConfigurationManagerService);
+    private environmentInjector = inject<EnvironmentInjector>(EnvironmentInjector);
+
     @Input() value?: TokenATMConfiguration | TokenOptionGroup;
     modalRef?: BsModalRef<unknown>;
     private _isProcessing = false;
@@ -22,11 +25,6 @@ export class TokenOptionGroupManagementComponent implements OnInit {
     @ViewChild('container', { read: ViewContainerRef, static: true }) container?: ViewContainerRef;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     field?: FormField<TokenATMConfiguration | TokenOptionGroup, [number, string, string], any>;
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService) private managerService: TokenATMConfigurationManagerService,
-        @Inject(EnvironmentInjector) private environmentInjector: EnvironmentInjector
-    ) {}
 
     ngOnInit(): void {
         if (!this.value || !this.container) throw new Error('Failed to initialize token option group management modal');

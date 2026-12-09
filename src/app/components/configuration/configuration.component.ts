@@ -1,4 +1,4 @@
-import { Component, Inject, type TemplateRef, ViewChild } from '@angular/core';
+import { Component, type TemplateRef, ViewChild, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { CanvasService } from 'app/services/canvas.service';
@@ -14,12 +14,26 @@ import { TokenOptionResolverRegistry } from 'app/token-options/token-option-reso
 import { actionNeededTemplate, tokenATMContentListTemplate } from 'app/utils/string-templates';
 import { Router } from '@angular/router';
 
+import { CenterDirective } from '../../directives/center.directive';
+import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
+import { FormsModule } from '@angular/forms';
+
 @Component({
     selector: 'app-configuration',
     templateUrl: './configuration.component.html',
-    styleUrls: ['./configuration.component.sass']
+    styleUrls: ['./configuration.component.sass'],
+    imports: [CenterDirective, CanvasLoadingToastComponent, FormsModule]
 })
 export class ConfigurationComponent implements CourseConfigurable {
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private canvasService = inject<CanvasService>(CanvasService);
+    private modalService = inject<BsModalService>(BsModalService);
+    private tokenOptionResolverRegistry = inject<TokenOptionResolverRegistry>(TokenOptionResolverRegistry);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private router = inject<Router>(Router);
+
     isProcessing = false;
     course?: Course;
 
@@ -27,16 +41,6 @@ export class ConfigurationComponent implements CourseConfigurable {
     moduleNameModalRef?: BsModalRef<unknown>;
     moduleNamePromiseResolve?: () => void;
     moduleName?: string;
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(TokenOptionResolverRegistry) private tokenOptionResolverRegistry: TokenOptionResolverRegistry,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(Router) private router: Router
-    ) {}
 
     async configureCourse(course: Course): Promise<void> {
         this.course = course;

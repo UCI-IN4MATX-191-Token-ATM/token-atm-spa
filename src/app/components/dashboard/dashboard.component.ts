@@ -1,5 +1,5 @@
-import { Component, Inject, isDevMode, type OnDestroy } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { Component, isDevMode, type OnDestroy, inject } from '@angular/core';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import type { Course } from 'app/data/course';
 import type { Subscription } from 'rxjs';
 import { type CourseConfigurable, type TokenATMDashboardRoute, TOKEN_ATM_DASHBOARD_ROUTES } from './dashboard-routing';
@@ -9,9 +9,14 @@ import { ModalManagerService } from 'app/services/modal-manager.service';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
-    styleUrls: ['./dashboard.component.sass']
+    styleUrls: ['./dashboard.component.sass'],
+    imports: [RouterLink, RouterLinkActive, RouterOutlet]
 })
 export class DashboardComponent implements OnDestroy {
+    private router = inject<Router>(Router);
+    private canvasService = inject<CanvasService>(CanvasService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+
     private courseSubscription: Subscription | undefined;
     course: Course | undefined;
     avatarUrl?: string;
@@ -19,15 +24,11 @@ export class DashboardComponent implements OnDestroy {
     email: string | undefined;
     localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-    constructor(
-        @Inject(Router) private router: Router,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService
-    ) {
+    constructor() {
         this.courseSubscription = this.router.events.subscribe((event) => {
             if (!(event instanceof NavigationEnd)) return;
             if (!(event.url == '/dashboard')) return;
-            const course = this.router.getCurrentNavigation()?.extras.state;
+            const course = this.router.currentNavigation()?.extras.state;
             if (!course) return;
             this.configureCourse(course as Course);
             this.configureUserInformation('self');

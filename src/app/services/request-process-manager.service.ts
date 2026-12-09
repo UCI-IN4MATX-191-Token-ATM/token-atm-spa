@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ProcessedRequest } from 'app/data/processed-request';
 import type { QuizSubmission } from 'app/data/quiz-submission';
 import type { Student } from 'app/data/student';
@@ -22,19 +22,17 @@ import { QuestionProService } from './question-pro.service';
     providedIn: 'root'
 })
 export class RequestProcessManagerService {
+    private canvasService = inject<CanvasService>(CanvasService);
+    private rawRequestFetcherService = inject<RawRequestFetcherService>(RawRequestFetcherService);
+    private requestResolverRegistry = inject<RequestResolverRegistry>(RequestResolverRegistry);
+    private studentRecordManagerService = inject<StudentRecordManagerService>(StudentRecordManagerService);
+    private requestHandlerRegistry = inject<RequestHandlerRegistry>(RequestHandlerRegistry);
+    private qualtricsService = inject<QualtricsService>(QualtricsService);
+    private questionProService = inject<QuestionProService>(QuestionProService);
+
     private _isRunning = false;
     private _isStopTriggered = false;
     private static MAX_SUBMITTED_REQUEST_CNT = 200;
-
-    constructor(
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(RawRequestFetcherService) private rawRequestFetcherService: RawRequestFetcherService,
-        @Inject(RequestResolverRegistry) private requestResolverRegistry: RequestResolverRegistry,
-        @Inject(StudentRecordManagerService) private studentRecordManagerService: StudentRecordManagerService,
-        @Inject(RequestHandlerRegistry) private requestHandlerRegistry: RequestHandlerRegistry,
-        @Inject(QualtricsService) private qualtricsService: QualtricsService,
-        @Inject(QuestionProService) private questionProService: QuestionProService
-    ) {}
 
     public startRequestProcessing(configuration: TokenATMConfiguration): Observable<[number, string]> {
         const result = new BehaviorSubject<[number, string]>([0, 'Request processing started']);

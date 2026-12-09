@@ -6,7 +6,7 @@ import {
     tokenOptionFieldComponentBuilder,
     tokenOptionValidationWrapper
 } from '../token-option-field-component-factory';
-import { Injectable, type EnvironmentInjector, type ViewContainerRef, Inject } from '@angular/core';
+import { Injectable, type EnvironmentInjector, type ViewContainerRef, inject } from '@angular/core';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import type { FormField } from 'app/utils/form-field/form-field';
 import { StringInputFieldComponent } from 'app/components/form-fields/string-input-field/string-input-field.component';
@@ -20,9 +20,7 @@ import { QualtricsService } from 'app/services/qualtrics.service';
 
 @Injectable()
 export class EarnBySurveyTokenOptionFieldComponentFactory extends TokenOptionFieldComponentFactory<EarnBySurveyTokenOption> {
-    constructor(@Inject(QualtricsService) private qualtricsService: QualtricsService) {
-        super();
-    }
+    private qualtricsService = inject<QualtricsService>(QualtricsService);
 
     public override create(environmentInjector: EnvironmentInjector): [
         (viewContainerRef: ViewContainerRef) => void,
