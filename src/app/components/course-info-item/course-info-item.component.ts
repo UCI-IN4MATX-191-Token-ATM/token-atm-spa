@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, output } from '@angular/core';
 import type { Course } from 'app/data/course';
 
 import { TooltipDirective } from 'ngx-bootstrap/tooltip';
@@ -11,7 +11,7 @@ import { TooltipDirective } from 'ngx-bootstrap/tooltip';
 })
 export class CourseInfoItemComponent {
     @Input() course: Course | undefined;
-    @Output() selectCourse = new EventEmitter<Course>();
+    readonly selectCourse = output<Course>();
 
     onSelectCourse(): void {
         if (!this.course) return;

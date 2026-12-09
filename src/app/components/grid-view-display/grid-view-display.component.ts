@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, output } from '@angular/core';
 import type {
     ColDef,
     DisplayedColumnsChangedEvent,
@@ -25,7 +25,7 @@ type AGGridDataSource = {
 export class GridViewDisplayComponent {
     gridViewColDef?: ColDef<AGGridDataSource, GridViewDataPoint['value']>[];
     gridViewData?: AGGridDataSource[];
-    @Output() columnChange = new EventEmitter<DisplayedColumnsChangedEvent>();
+    readonly columnChange = output<DisplayedColumnsChangedEvent>();
 
     @Input() set data(data: [GridViewData[], string[]] | undefined) {
         this.gridViewColDef = undefined;

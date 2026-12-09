@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { ProcessedRequest } from 'app/data/processed-request';
 import type { Student } from 'app/data/student';
 import type { StudentRecord } from 'app/data/student-record';
@@ -34,7 +34,7 @@ export class StudentRecordDisplayComponent {
     studentRecord?: StudentRecord;
     tokenAdjustmentCount = 0;
     tokenAdjustmentMessage = '';
-    @Output() goBack = new EventEmitter<void>();
+    readonly goBack = output<void>();
     logPublished = false;
 
     public async configureStudent(
@@ -129,7 +129,7 @@ export class StudentRecordDisplayComponent {
     }
 
     onGoBack(): void {
-        this.goBack.next();
+        this.goBack.emit();
     }
 
     get processedRequests(): ProcessedRequest[] | undefined {
