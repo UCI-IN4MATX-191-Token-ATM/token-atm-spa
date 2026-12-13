@@ -8,5 +8,7 @@
         [readonly]="isReadOnly"
         [disabled]="isReadOnly"
     ></textarea>
-    <p *ngIf="errorMessage" class="text-danger">{{ errorMessage }}</p>
+    @if (errorMessage) {
+    <p class="text-danger">{{ errorMessage }}</p>
+    }
 </div>

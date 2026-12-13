@@ -1,5 +1,5 @@
-import { type AxiosService } from 'app/services/axios.service';
-import type { ExponentialBackoffExecutorService } from 'app/services/exponential-backoff-executor.service';
+import { AxiosService } from 'app/services/axios.service';
+import { ExponentialBackoffExecutorService } from 'app/services/exponential-backoff-executor.service';
 import { CanvasService } from 'app/services/canvas.service';
 import { SpendForAdditionalAssignmentTimeRequestHandler } from './spend-for-additional-assignment-time-request-handler';
 import type { Course } from 'app/data/course';
@@ -8,6 +8,7 @@ import type { TokenOptionGroup } from 'app/data/token-option-group';
 import { Student } from 'app/data/student';
 import type { RawAssignmentOverrideData } from 'app/data/assignment-override';
 import type { RawAssignmentData } from 'app/data/assignment';
+import { TestBed } from '@angular/core/testing';
 
 /*
 Handler Needs
@@ -66,8 +67,8 @@ function canvasResponse<T>(data?: T) {
 
 describe('SpendForAdditionalAssignmentTimeRequestHandler', () => {
     let canvasService: CanvasService;
-    let fakeAxiosService: jasmine.SpyObj<AxiosService>;
-    let fakeBackoffService: jasmine.SpyObj<ExponentialBackoffExecutorService>;
+    let axiosServiceSpy: jasmine.SpyObj<AxiosService>;
+    let backoffServiceSpy: jasmine.SpyObj<ExponentialBackoffExecutorService>;
     let requestHandler: SpendForAdditionalAssignmentTimeRequestHandler;
     type HandleParams = Parameters<SpendForAdditionalAssignmentTimeRequestHandler['handle']>;
     let config: jasmine.SpyObj<HandleParams[0]>;
@@ -93,13 +94,26 @@ describe('SpendForAdditionalAssignmentTimeRequestHandler', () => {
     } as const;
 
     beforeEach(async () => {
-        fakeAxiosService = jasmine.createSpyObj<AxiosService>('AxiosService', ['request']);
-        fakeBackoffService = jasmine.createSpyObj<ExponentialBackoffExecutorService>(
-            'ExponentialBackoffExecutorService',
-            ['execute']
-        );
-        canvasService = new CanvasService(fakeAxiosService, fakeBackoffService);
-        requestHandler = new SpendForAdditionalAssignmentTimeRequestHandler(canvasService);
+        const spy1 = jasmine.createSpyObj<AxiosService>('AxiosService', ['request']);
+        const spy2 = jasmine.createSpyObj<ExponentialBackoffExecutorService>('ExponentialBackoffExecutorService', [
+            'execute'
+        ]);
+
+        TestBed.configureTestingModule({
+            providers: [
+                SpendForAdditionalAssignmentTimeRequestHandler,
+                CanvasService,
+                { provide: AxiosService, useValue: spy1 },
+                { provide: ExponentialBackoffExecutorService, useValue: spy2 }
+            ]
+        });
+
+        canvasService = TestBed.inject(CanvasService);
+        axiosServiceSpy = TestBed.inject(AxiosService) as jasmine.SpyObj<AxiosService>;
+        backoffServiceSpy = TestBed.inject(
+            ExponentialBackoffExecutorService
+        ) as jasmine.SpyObj<ExponentialBackoffExecutorService>;
+        requestHandler = TestBed.inject(SpendForAdditionalAssignmentTimeRequestHandler);
         testStudent = new Student('1', 'Nemo', 'example@example.com');
         testTokenOptionGroup = { id: 1 } as TokenOptionGroup;
 
@@ -144,21 +158,21 @@ describe('SpendForAdditionalAssignmentTimeRequestHandler', () => {
         // Configure Credentials
         await canvasService.configureCredential({ canvasURL: 'https://localhost', canvasAccessToken: 'NONE' });
         // Pass through Backoff Service
-        fakeBackoffService.execute.and.callFake((executor) => {
+        backoffServiceSpy.execute.and.callFake((executor) => {
             return executor();
         });
     });
 
     it('should be created', () => {
-        expect(fakeAxiosService).toBeTruthy();
-        expect(fakeBackoffService).toBeTruthy();
+        expect(axiosServiceSpy).toBeTruthy();
+        expect(backoffServiceSpy).toBeTruthy();
         expect(canvasService).toBeTruthy();
         expect(requestHandler).toBeTruthy();
     });
 
     describe('Handling SpendForAdditionAssignmentTimeRequests', () => {
         it('ProcessedResult returns passed values', async () => {
-            fakeAxiosService.request.and.returnValues(
+            axiosServiceSpy.request.and.returnValues(
                 ...requestAssignmentAndOverrideData([templateAssignmentOverrideData], [], templateAssignmentData)
             );
             const processedResult = await requestHandler.handle(config, record, request);
@@ -186,7 +200,7 @@ describe('SpendForAdditionalAssignmentTimeRequestHandler', () => {
         });
         */
         it('No Change to existing override is rejected with message', async () => {
-            fakeAxiosService.request.and.returnValues(
+            axiosServiceSpy.request.and.returnValues(
                 ...requestAssignmentAndOverrideData([templateAssignmentOverrideData], [], templateAssignmentData)
             );
             const processedResult = await requestHandler.handle(config, record, request);

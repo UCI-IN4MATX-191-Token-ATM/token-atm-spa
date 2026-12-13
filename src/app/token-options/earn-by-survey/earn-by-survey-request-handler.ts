@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ProcessedRequest } from 'app/data/processed-request';
 import type { StudentRecord } from 'app/data/student-record';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
@@ -16,9 +16,7 @@ type EarnBySurveyRequest = TokenATMRequest<EarnBySurveyTokenOption>;
 
 @Injectable()
 export class EarnBySurveyRequestHandler extends RequestHandler<EarnBySurveyTokenOption, EarnBySurveyRequest> {
-    constructor(@Inject(QualtricsService) private qualtricsService: QualtricsService) {
-        super();
-    }
+    private qualtricsService = inject<QualtricsService>(QualtricsService);
 
     public async handle(
         configuration: TokenATMConfiguration,

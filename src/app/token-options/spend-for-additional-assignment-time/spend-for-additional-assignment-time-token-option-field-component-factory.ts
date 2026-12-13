@@ -13,7 +13,7 @@ import {
     tokenOptionValidationWrapper
 } from 'app/token-options/token-option-field-component-factory';
 import { TokenOptionGroup } from 'app/data/token-option-group';
-import { Inject, Injectable, type EnvironmentInjector, type ViewContainerRef } from '@angular/core';
+import { inject, Injectable, type EnvironmentInjector, type ViewContainerRef } from '@angular/core';
 import type { ExtractSrc, FormField, ObservableFormField } from 'app/utils/form-field/form-field';
 import { CanvasService } from 'app/services/canvas.service';
 import { OptionalFieldComponent } from 'app/components/form-fields/optional-field/optional-field.component';
@@ -31,9 +31,7 @@ import { SingleSelectionFieldComponent } from 'app/components/form-fields/select
 
 @Injectable()
 export class SpendForAdditionalAssignmentTimeTokenOptionFieldComponentFactory extends TokenOptionFieldComponentFactory<SpendForAdditionalAssignmentTimeTokenOption> {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {
-        super();
-    }
+    private canvasService = inject<CanvasService>(CanvasService);
 
     public create(environmentInjector: EnvironmentInjector): [
         (viewContainerRef: ViewContainerRef) => void,

@@ -9,5 +9,7 @@
         [disabled]="isReadOnly"
         step="any"
     />
-    <p *ngIf="errorMessage" class="text-danger">{{ errorMessage }}</p>
+    @if (errorMessage) {
+    <p class="text-danger">{{ errorMessage }}</p>
+    }
 </div>

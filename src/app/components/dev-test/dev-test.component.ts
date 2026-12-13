@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { CanvasService } from 'app/services/canvas.service';
@@ -12,16 +12,24 @@ import {
 } from 'app/token-options/withdraw-assignment-resubmission/withdraw-assignment-resubmission-token-option';
 import { QualtricsService } from 'app/services/qualtrics.service';
 import { addHours, formatISO, isEqual, set } from 'date-fns';
-import formatInTimeZone from 'date-fns-tz/formatInTimeZone';
+import { readableDate } from 'app/utils/readableDateFormat';
 import { DataConversionHelper } from 'app/utils/data-conversion-helper';
 import type { Student } from 'app/data/student';
+import { CenterDirective } from '../../directives/center.directive';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-dev-test',
     templateUrl: './dev-test.component.html',
-    styleUrls: ['./dev-test.component.sass']
+    styleUrls: ['./dev-test.component.sass'],
+    imports: [CenterDirective, FormsModule]
 })
 export class DevTestComponent {
+    private manager = inject<TokenATMConfigurationManagerService>(TokenATMConfigurationManagerService);
+    private canvasService = inject<CanvasService>(CanvasService);
+    private tokenOptionResolverRegistry = inject<TokenOptionResolverRegistry>(TokenOptionResolverRegistry);
+    private qualtricsService = inject<QualtricsService>(QualtricsService);
+
     course?: Course;
     qualtricsSurveyId = 'SV_560f6LnM1eF0VdI';
     qualtricsFieldName = 'Email';
@@ -29,13 +37,6 @@ export class DevTestComponent {
     private testPageId?: string;
     testPageName = 'Token ATM Configuration';
     testAssignmentName = 'Token ATM Log';
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService) private manager: TokenATMConfigurationManagerService,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(TokenOptionResolverRegistry) private tokenOptionResolverRegistry: TokenOptionResolverRegistry,
-        @Inject(QualtricsService) private qualtricsService: QualtricsService
-    ) {}
 
     async configureCourse(course: Course): Promise<void> {
         this.course = course;
@@ -184,14 +185,11 @@ export class DevTestComponent {
         if (!this.course) return;
         const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const time = Date.now();
-        const local = formatInTimeZone(time, localTimeZone, 'MMM dd, yyyy HH:mm:ss');
+        const local = readableDate(time, localTimeZone);
         if (localTimeZone === this.course.timeZone) {
             console.log('Time:', local);
         } else {
-            console.log(
-                ` Local: ${local}\n` +
-                    `Course: ${formatInTimeZone(time, this.course.timeZone, 'MMM dd, yyyy HH:mm:ss')}`
-            );
+            console.log(` Local: ${local}\n` + `Course: ${readableDate(time, this.course.timeZone)}`);
         }
     }
 

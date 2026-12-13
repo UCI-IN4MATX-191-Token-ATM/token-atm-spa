@@ -16,7 +16,7 @@ export class CryptoHelper {
         );
     }
 
-    public static async deriveAESKey(password: string, salt: Uint8Array): Promise<CryptoKey> {
+    public static async deriveAESKey(password: string, salt: Uint8Array<ArrayBuffer>): Promise<CryptoKey> {
         const PBKDF2Key = await window.crypto.subtle.importKey(
             'raw',
             new TextEncoder().encode(password),
@@ -52,24 +52,31 @@ export class CryptoHelper {
         );
     }
 
-    public static encryptAES(key: CryptoKey, content: string, iv?: Uint8Array): Promise<[Uint8Array, Uint8Array]> {
+    public static encryptAES(
+        key: CryptoKey,
+        content: string,
+        iv?: Uint8Array<ArrayBuffer>
+    ): Promise<[Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>]> {
         return this.encryptAESRaw(key, new TextEncoder().encode(content), iv);
     }
 
-    public static encryptAESWithIV(key: CryptoKey, content: string): Promise<Uint8Array> {
+    public static encryptAESWithIV(key: CryptoKey, content: string): Promise<Uint8Array<ArrayBuffer>> {
         return this.encryptAESRawWithIV(key, new TextEncoder().encode(content));
     }
 
-    public static async encryptAESRawWithIV(key: CryptoKey, content: Uint8Array): Promise<Uint8Array> {
+    public static async encryptAESRawWithIV(
+        key: CryptoKey,
+        content: Uint8Array<ArrayBuffer>
+    ): Promise<Uint8Array<ArrayBuffer>> {
         const [iv, encryptedData] = await this.encryptAESRaw(key, content);
         return TypedArrayHelper.contactUint8Array(iv, encryptedData);
     }
 
     public static async encryptAESRaw(
         key: CryptoKey,
-        content: Uint8Array,
-        iv?: Uint8Array
-    ): Promise<[Uint8Array, Uint8Array]> {
+        content: Uint8Array<ArrayBuffer>,
+        iv?: Uint8Array<ArrayBuffer>
+    ): Promise<[Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>]> {
         if (iv == undefined) iv = window.crypto.getRandomValues(new Uint8Array(CryptoHelper.AES_IV_LENGTH));
         const encryptedData = await window.crypto.subtle.encrypt(
             {
@@ -82,20 +89,34 @@ export class CryptoHelper {
         return [iv, new Uint8Array(encryptedData)];
     }
 
-    public static async decryptAES(key: CryptoKey, encryptedData: Uint8Array, iv: Uint8Array): Promise<string> {
+    public static async decryptAES(
+        key: CryptoKey,
+        encryptedData: Uint8Array<ArrayBuffer>,
+        iv: Uint8Array<ArrayBuffer>
+    ): Promise<string> {
         return new TextDecoder().decode(await this.decryptAESRaw(key, encryptedData, iv));
     }
 
-    public static async decryptAESWithIV(key: CryptoKey, encryptedDataWithIV: Uint8Array): Promise<string> {
+    public static async decryptAESWithIV(
+        key: CryptoKey,
+        encryptedDataWithIV: Uint8Array<ArrayBuffer>
+    ): Promise<string> {
         return new TextDecoder().decode(await this.decryptAESRawWithIV(key, encryptedDataWithIV));
     }
 
-    public static async decryptAESRawWithIV(key: CryptoKey, encryptedDataWithIV: Uint8Array): Promise<Uint8Array> {
+    public static async decryptAESRawWithIV(
+        key: CryptoKey,
+        encryptedDataWithIV: Uint8Array<ArrayBuffer>
+    ): Promise<Uint8Array<ArrayBuffer>> {
         const [iv, encryptedData] = TypedArrayHelper.splitUint8Array(encryptedDataWithIV, CryptoHelper.AES_IV_LENGTH);
         return this.decryptAESRaw(key, encryptedData, iv);
     }
 
-    public static async decryptAESRaw(key: CryptoKey, encryptedData: Uint8Array, iv: Uint8Array): Promise<Uint8Array> {
+    public static async decryptAESRaw(
+        key: CryptoKey,
+        encryptedData: Uint8Array<ArrayBuffer>,
+        iv: Uint8Array<ArrayBuffer>
+    ): Promise<Uint8Array<ArrayBuffer>> {
         return new Uint8Array(
             await window.crypto.subtle.decrypt(
                 {
@@ -108,11 +129,11 @@ export class CryptoHelper {
         );
     }
 
-    public static encryptRSA(key: CryptoKey, data: string): Promise<Uint8Array> {
+    public static encryptRSA(key: CryptoKey, data: string): Promise<Uint8Array<ArrayBuffer>> {
         return this.encryptRSARaw(key, new TextEncoder().encode(data));
     }
 
-    public static async encryptRSARaw(key: CryptoKey, data: Uint8Array): Promise<Uint8Array> {
+    public static async encryptRSARaw(key: CryptoKey, data: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
         return new Uint8Array(
             await window.crypto.subtle.encrypt(
                 {
@@ -124,11 +145,14 @@ export class CryptoHelper {
         );
     }
 
-    public static async decryptRSA(key: CryptoKey, encryptedData: Uint8Array): Promise<string> {
+    public static async decryptRSA(key: CryptoKey, encryptedData: Uint8Array<ArrayBuffer>): Promise<string> {
         return new TextDecoder().decode(await this.decryptRSARaw(key, encryptedData));
     }
 
-    public static async decryptRSARaw(key: CryptoKey, encryptedData: Uint8Array): Promise<Uint8Array> {
+    public static async decryptRSARaw(
+        key: CryptoKey,
+        encryptedData: Uint8Array<ArrayBuffer>
+    ): Promise<Uint8Array<ArrayBuffer>> {
         return new Uint8Array(
             await window.crypto.subtle.decrypt(
                 {

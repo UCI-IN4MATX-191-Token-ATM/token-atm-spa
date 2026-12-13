@@ -1,4 +1,4 @@
-import { Component, EnvironmentInjector, Inject, Input, type OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, EnvironmentInjector, Input, type OnInit, ViewChild, ViewContainerRef, inject } from '@angular/core';
 import { CanvasService } from 'app/services/canvas.service';
 import type { FormField } from 'app/utils/form-field/form-field';
 import { FormFieldComponentBuilder } from 'app/utils/form-field/form-field-component-builder';
@@ -12,13 +12,15 @@ import { MultipleSelectionFieldComponent } from '../selection-fields/multiple-se
 import { StaticFormField } from 'app/utils/form-field/static-form-field';
 import * as t from 'io-ts';
 import { unwrapValidation } from 'app/utils/validation-unwrapper';
+import { FormsModule } from '@angular/forms';
 
 const stringArrayDataDef = t.array(t.string);
 
 @Component({
     selector: 'app-multiple-section-date-field',
     templateUrl: './multiple-section-date-field.component.html',
-    styleUrls: ['./multiple-section-date-field.component.sass']
+    styleUrls: ['./multiple-section-date-field.component.sass'],
+    imports: [FormsModule, ListFieldComponent]
 })
 export class MultipleSectionDateFieldComponent
     implements
@@ -29,6 +31,9 @@ export class MultipleSectionDateFieldComponent
         >,
         OnInit
 {
+    private canvasService = inject<CanvasService>(CanvasService);
+    private environmentInjector = inject<EnvironmentInjector>(EnvironmentInjector);
+
     fieldId = v4();
     @Input() dateFieldBuilderFactory?: () => FormFieldComponentBuilder<
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -59,11 +64,6 @@ export class MultipleSectionDateFieldComponent
     private _delayedInitValue?:
         | [string, Date | MultipleSectionDateMatcher]
         | [string, Date | MultipleSectionDateMatcher, string];
-
-    constructor(
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(EnvironmentInjector) private environmentInjector: EnvironmentInjector
-    ) {}
 
     ngOnInit(): void {
         if (!this.dateFieldBuilderFactory || !this.defaultDateContainerRef || !this.listFieldComponent)

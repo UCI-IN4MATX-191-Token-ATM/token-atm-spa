@@ -1,4 +1,4 @@
-import { Inject, Injectable, InjectionToken, Optional, type Type } from '@angular/core';
+import { Injectable, InjectionToken, type Type, inject } from '@angular/core';
 import type { QuizSubmissionDetail } from 'app/data/quiz-submission-detail';
 import type { TokenOptionGroup } from 'app/data/token-option-group';
 import type { TokenATMRequest } from 'app/token-options/token-atm-request';
@@ -52,7 +52,9 @@ export const REQUEST_RESOLVER_INJECT_TOKEN = new InjectionToken<GenericRequestRe
 export class RequestResolverRegistry {
     private _requestResolversMap = new Map<string, GenericRequestResolver>();
 
-    constructor(@Optional() @Inject(REQUEST_RESOLVER_INJECT_TOKEN) requestResolvers?: GenericRequestResolver[]) {
+    constructor() {
+        const requestResolvers = inject(REQUEST_RESOLVER_INJECT_TOKEN, { optional: true });
+
         if (requestResolvers)
             requestResolvers.forEach((resolver) => {
                 this._requestResolversMap.set(resolver.type, resolver);
