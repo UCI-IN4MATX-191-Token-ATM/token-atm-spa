@@ -3,6 +3,7 @@ import type { DirectFormField } from 'app/utils/form-field/direct-form-field';
 import { type FormFieldComponentBuilder } from 'app/utils/form-field/form-field-component-builder';
 import { ListFieldComponent } from '../list-field/list-field.component';
 import { type DurationData } from 'app/data/date-fns-duration';
+import { FormsModule } from '@angular/forms';
 
 type ValidDurationData = Omit<DurationData, ''>;
 type ValidDurationDataProps = keyof ValidDurationData;
@@ -12,7 +13,8 @@ export type SingleDurationResult = [ValidDurationDataProps, number];
 @Component({
     selector: 'app-additional-duration-field',
     templateUrl: './additional-duration-field.component.html',
-    styleUrl: './additional-duration-field.component.sass'
+    styleUrl: './additional-duration-field.component.sass',
+    imports: [FormsModule, ListFieldComponent]
 })
 export class AdditionalDurationFieldComponent
     implements DirectFormField<ValidDurationData, AdditionalDurationFieldComponent>, OnInit

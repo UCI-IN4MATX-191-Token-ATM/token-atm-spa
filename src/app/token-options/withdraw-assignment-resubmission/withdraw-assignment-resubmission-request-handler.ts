@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ProcessedRequest } from 'app/data/processed-request';
 import type { StudentRecord } from 'app/data/student-record';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
@@ -21,9 +21,7 @@ export class WithdrawAssignmentResubmissionRequestHandler extends RequestHandler
     WithdrawAssignmentResubmissionTokenOption,
     WithdrawAssignmentResubmissionRequest
 > {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {
-        super();
-    }
+    private canvasService = inject<CanvasService>(CanvasService);
 
     public async handle(
         configuration: TokenATMConfiguration,

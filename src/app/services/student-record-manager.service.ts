@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import type { ProcessedRequest } from 'app/data/processed-request';
 import type { Student } from 'app/data/student';
 import { StudentRecord } from 'app/data/student-record';
@@ -13,9 +13,9 @@ import { canvasReadableDate } from 'app/utils/readableDateFormat';
     providedIn: 'root'
 })
 export class StudentRecordManagerService {
-    public static PROMPT = 'Please ignore the characters below:\n';
+    private canvasService = inject<CanvasService>(CanvasService);
 
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {}
+    public static PROMPT = 'Please ignore the characters below:\n';
 
     private async writeStudentRecordToCanvas(
         configuration: TokenATMConfiguration,
@@ -130,7 +130,7 @@ export class StudentRecordManagerService {
             )}\nProcessed at: ${canvasReadableDate(
                 processedRequest.processedTime,
                 configuration.course.timeZone
-            )}\nToken Balance Change: ${oldTokenBalance} -> ${studentRecord.tokenBalance}${
+            )}\nToken Balance Change: ${oldTokenBalance} → ${studentRecord.tokenBalance}${
                 processedRequest.message != '' ? `\nMessage: ${processedRequest.message}` : ''
             }`
         );

@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { AxiosService, type IPCCompatibleAxiosResponse } from './axios.service';
 import type { AxiosRequestConfig } from 'axios';
 import type { QuestionProCredential } from 'app/credential-handlers/question-pro-credential-handler';
@@ -10,6 +10,8 @@ import type { QuestionProSurveyMixinData } from 'app/token-options/mixins/questi
     providedIn: 'root'
 })
 export class QuestionProService {
+    private axiosService = inject<AxiosService>(AxiosService);
+
     #env?: string;
     #userId?: string;
     #apiKey?: string;
@@ -17,8 +19,6 @@ export class QuestionProService {
     static readonly PER_PAGE_MAX = 1000;
 
     private participationCache: Map<string, Map<string, Set<string>>> = new Map<string, Map<string, Set<string>>>();
-
-    constructor(@Inject(AxiosService) private axiosService: AxiosService) {}
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     #rawAPIRequest<T = any>(

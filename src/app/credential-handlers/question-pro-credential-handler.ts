@@ -1,4 +1,4 @@
-import { type EnvironmentInjector, Inject, Injectable, type ViewContainerRef } from '@angular/core';
+import { type EnvironmentInjector, Injectable, type ViewContainerRef, inject } from '@angular/core';
 import { QuestionProValidationFieldComponent } from 'app/components/form-fields/question-pro-validation-field/question-pro-validation-field.component';
 import { StringInputFieldComponent } from 'app/components/form-fields/string-input-field/string-input-field.component';
 import type { TokenATMCredentials } from 'app/data/token-atm-credentials';
@@ -19,12 +19,12 @@ export const QUESTION_PRO_CREDENTIAL_KEY = 'question_pro';
 @RegisterCredentialHandler
 @Injectable()
 export class QuestionProCredentialHandler implements CredentialHandler<QuestionProCredential> {
+    private questionProService = inject<QuestionProService>(QuestionProService);
+
     readonly key = QUESTION_PRO_CREDENTIAL_KEY;
     readonly descriptiveName = 'QuestionPro';
     readonly documentLink =
         'https://docs.google.com/document/d/1H4cvBXV7wwVp1IA2squ0mtrug5HkDVlBf4qKhh1o_vQ/preview?rm=embedded';
-
-    constructor(@Inject(QuestionProService) private questionProService: QuestionProService) {}
 
     public has(credentials: TokenATMCredentials): boolean {
         return this.key in credentials && credentials[this.key] !== undefined;
