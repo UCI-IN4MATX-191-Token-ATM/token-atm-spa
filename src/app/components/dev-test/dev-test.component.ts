@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { CanvasService } from 'app/services/canvas.service';
@@ -11,16 +11,25 @@ import {
     type WithdrawAssignmentResubmissionTokenOptionData
 } from 'app/token-options/withdraw-assignment-resubmission/withdraw-assignment-resubmission-token-option';
 import { QualtricsService } from 'app/services/qualtrics.service';
-import formatInTimeZone from 'date-fns-tz/formatInTimeZone';
+import { addHours, formatISO, isEqual, set } from 'date-fns';
+import { readableDate } from 'app/utils/readableDateFormat';
 import { DataConversionHelper } from 'app/utils/data-conversion-helper';
 import type { Student } from 'app/data/student';
+import { CenterDirective } from '../../directives/center.directive';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-dev-test',
     templateUrl: './dev-test.component.html',
-    styleUrls: ['./dev-test.component.sass']
+    styleUrls: ['./dev-test.component.sass'],
+    imports: [CenterDirective, FormsModule]
 })
 export class DevTestComponent {
+    private manager = inject<TokenATMConfigurationManagerService>(TokenATMConfigurationManagerService);
+    private canvasService = inject<CanvasService>(CanvasService);
+    private tokenOptionResolverRegistry = inject<TokenOptionResolverRegistry>(TokenOptionResolverRegistry);
+    private qualtricsService = inject<QualtricsService>(QualtricsService);
+
     course?: Course;
     qualtricsSurveyId = 'SV_560f6LnM1eF0VdI';
     qualtricsFieldName = 'Email';
@@ -28,13 +37,6 @@ export class DevTestComponent {
     private testPageId?: string;
     testPageName = 'Token ATM Configuration';
     testAssignmentName = 'Token ATM Log';
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService) private manager: TokenATMConfigurationManagerService,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(TokenOptionResolverRegistry) private tokenOptionResolverRegistry: TokenOptionResolverRegistry,
-        @Inject(QualtricsService) private qualtricsService: QualtricsService
-    ) {}
 
     async configureCourse(course: Course): Promise<void> {
         this.course = course;
@@ -183,14 +185,11 @@ export class DevTestComponent {
         if (!this.course) return;
         const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const time = Date.now();
-        const local = formatInTimeZone(time, localTimeZone, 'MMM dd, yyyy HH:mm:ss');
+        const local = readableDate(time, localTimeZone);
         if (localTimeZone === this.course.timeZone) {
             console.log('Time:', local);
         } else {
-            console.log(
-                ` Local: ${local}\n` +
-                    `Course: ${formatInTimeZone(time, this.course.timeZone, 'MMM dd, yyyy HH:mm:ss')}`
-            );
+            console.log(` Local: ${local}\n` + `Course: ${readableDate(time, this.course.timeZone)}`);
         }
     }
 
@@ -422,5 +421,53 @@ export class DevTestComponent {
         }
 
         console.log('Comparison Completed');
+    }
+
+    async checkForCanvasChangingDueTime(): Promise<void> {
+        if (!this.course) return;
+        console.log('Check for Due Time changed by Canvas...');
+        const assignmentId = await this.canvasService.getAssignmentIdByName(this.course.id, this.testAssignmentName);
+        const getAssignment = async (courseId: string) =>
+            await this.canvasService.getAssignment(courseId, assignmentId);
+        const originalDue = structuredClone((await getAssignment(this.course.id)).dueAt);
+        console.log('Saving Original Due Time');
+        const ShortISOFormat = (d: Date | null) => (d != null ? d.toISOString().slice(0, -5) + 'Z' : null);
+
+        let newTime = set(new Date(), { minutes: 0, seconds: 1, milliseconds: 0 });
+        for (let i = 0; i < 24; i++) {
+            const oldTime = newTime;
+            newTime = addHours(newTime, 1);
+
+            console.log('Set due time one hour ahead.');
+            await this.canvasService.setDueTime(this.course.id, assignmentId, formatISO(newTime));
+
+            const handleAsyncUpdating = async (equalDate: Date, courseId: string) => {
+                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                const due = async () => (await getAssignment(courseId)).dueAt!;
+                while (isEqual(equalDate, await due())) {
+                    // console.log('Waiting for Canvas to return updated due at...')
+                }
+                return await due();
+            };
+            if (originalDue != null) {
+                await handleAsyncUpdating(originalDue, this.course.id);
+            }
+            const returnedTime = await handleAsyncUpdating(oldTime, this.course.id);
+            if (!isEqual(returnedTime, newTime)) {
+                console.log(`Difference found!\n${ShortISOFormat(newTime)}\n${ShortISOFormat(returnedTime)}`);
+            } else {
+                // console.log('Equal!');
+            }
+        }
+
+        console.log('Testing Complete');
+        console.log('Resetting Original Due Time');
+        if (originalDue == null) {
+            // TODO: Actually remove unnecessary due at
+            console.log(`Assignment ${this.testAssignmentName} needs it's due date manually removed.`);
+        } else {
+            await this.canvasService.setDueTime(this.course.id, assignmentId, formatISO(originalDue));
+            console.log('Assignment Reset');
+        }
     }
 }
