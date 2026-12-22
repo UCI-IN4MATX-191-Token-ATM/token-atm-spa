@@ -220,9 +220,33 @@ export class LoginComponent implements AfterViewInit {
         } else {
             const errMsgs: string[] = [];
             if (canvasCredentialValidation != undefined) {
-                errMsgs.push(
-                    `CANVAS\nToken ATM couldn’t verify your credentials at: \n${this.credentials.canvas.canvasURL}\nDouble check that you are providing the correct Canvas URL and Access Token.\n`
-                );
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                const data = canvasCredentialValidation as any;
+                if (data?.status === 401 && data?.response?.data?.errors) {
+                    const errs: object[] | undefined = data?.response?.data?.errors;
+                    const expired = errs?.filter(
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        (x: any) => x?.message === 'Expired access token.'
+                    )?.[0] as
+                        | {
+                              message: string;
+                              expired_at: string;
+                          }
+                        | undefined;
+                    errMsgs.push(
+                        `CANVAS\n${
+                            this.credentials.canvas.canvasURL
+                        } reports that the provided Access Token is Unauthorized.\n${
+                            expired
+                                ? `And the access token expired on ${expired.expired_at}\nToken ATM needs a valid Canvas Access Token to function. You'll need to use or create another one on Canvas.`
+                                : 'Double check that you are providing the correct Access Token.'
+                        }\n`
+                    );
+                } else {
+                    errMsgs.push(
+                        `CANVAS\nToken ATM couldn’t verify your credentials at: \n${this.credentials.canvas.canvasURL}\nDouble check that you are providing the correct Canvas URL and Access Token.\n`
+                    );
+                }
                 errMsgs.push('Error Message:' + ErrorSerializer.serialize(canvasCredentialValidation));
             }
 
