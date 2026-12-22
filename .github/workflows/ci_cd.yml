@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false # prevents conflict with Pages Deploy
 
       - name: Install Node.js, NPM and Yarn
         uses: actions/setup-node@v7
@@ -25,7 +27,6 @@ jobs:
         env:
           cache-name: cache-node-modules
         with:
-          persist-credentials: false # prevents conflict with Pages Deploy
           # caching node_modules
           path: node_modules
           key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
