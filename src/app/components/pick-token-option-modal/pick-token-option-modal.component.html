@@ -11,26 +11,26 @@
     </button>
 </div>
 <div class="modal-body message">
-    <ng-container *ngIf="configuration">
-        <select class="form-select m-2" [ngModel]="tokenOptionGroup" (ngModelChange)="onSelectTokenOptionGroup($event)">
-            <option *ngFor="let group of configuration.tokenOptionGroups" [ngValue]="group">{{ group.name }}</option>
-        </select>
-        <select
-            class="form-select m-2"
-            *ngIf="tokenOptionGroup && getValidTokenOptions(tokenOptionGroup).length > 0; else noValidTokenOption"
-            [(ngModel)]="tokenOption"
-        >
-            <option *ngFor="let option of getValidTokenOptions(tokenOptionGroup)" [ngValue]="option">
-                {{ option.name }}
-            </option>
-        </select>
-        <ng-template #noValidTokenOption>
-            <p>
-                There is no valid token option for the operation you are about to perform in the currently selected
-                token option group.
-            </p>
-        </ng-template>
-    </ng-container>
+    @if (configuration) {
+    <select class="form-select m-2" [ngModel]="tokenOptionGroup" (ngModelChange)="onSelectTokenOptionGroup($event)">
+        @for (group of configuration.tokenOptionGroups; track group.id) {
+        <option [ngValue]="group">{{ group.name }}</option>
+        }
+    </select>
+    @if (tokenOptionGroup && getValidTokenOptions(tokenOptionGroup).length > 0) {
+    <select class="form-select m-2" [(ngModel)]="tokenOption">
+        @for (option of getValidTokenOptions(tokenOptionGroup); track option.id) {
+        <option [ngValue]="option">
+            {{ option.name }}
+        </option>
+        }
+    </select>
+    } @else {
+    <p>
+        There is no valid token option for the operation you are about to perform in the currently selected token option
+        group.
+    </p>
+    } }
 </div>
 <div class="modal-footer">
     <button type="button" class="btn btn-outline-secondary me-4" [disabled]="isProcessing" (click)="onCancel()">

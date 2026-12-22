@@ -1,4 +1,4 @@
-import { Component, Inject, type OnInit } from '@angular/core';
+import { Component, type OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import type { Course } from 'app/data/course';
 import { FormItemInfo } from 'app/data/form-item-info';
@@ -8,12 +8,25 @@ import { DataConversionHelper } from 'app/utils/data-conversion-helper';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { CreateConfigurationModalComponent } from '../create-configuration-modal/create-configuration-modal.component';
 
+import { CenterDirective } from '../../directives/center.directive';
+import { CanvasLoadingToastComponent } from '../canvas-loading-toast/canvas-loading-toast.component';
+import { FormItemComponent } from '../form-item/form-item.component';
+import { CourseInfoItemComponent } from '../course-info-item/course-info-item.component';
+
 @Component({
     selector: 'app-course-selection',
     templateUrl: './course-selection.component.html',
-    styleUrls: ['./course-selection.component.sass']
+    styleUrls: ['./course-selection.component.sass'],
+    imports: [CenterDirective, CanvasLoadingToastComponent, FormItemComponent, CourseInfoItemComponent]
 })
 export class CourseSelectionComponent implements OnInit {
+    private canvasService = inject<CanvasService>(CanvasService);
+    private router = inject<Router>(Router);
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+    private modalService = inject<BsModalService>(BsModalService);
+
     loading = true;
     coursesEnrolledAsTeacher: Course[] = [];
     coursesEnrolledAsTA: Course[] = [];
@@ -23,14 +36,6 @@ export class CourseSelectionComponent implements OnInit {
 
     termItemInfo = new FormItemInfo('termName', 'Search for Term', 'text');
     termName = '';
-
-    constructor(
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(Router) private router: Router,
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService,
-        @Inject(BsModalService) private modalService: BsModalService
-    ) {}
 
     ngOnInit() {
         this.loading = true;

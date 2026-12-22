@@ -1,11 +1,10 @@
 import {
     type EnvironmentInjector,
-    Inject,
     Injectable,
     InjectionToken,
-    Optional,
     type ViewContainerRef,
-    type Type
+    type Type,
+    inject
 } from '@angular/core';
 import type { TokenOptionFieldComponentFactory } from './token-option-field-component-factory';
 import type { TokenOption } from 'app/token-options/token-option';
@@ -61,11 +60,11 @@ export const TOKEN_OPTION_FIELD_COMPONENT_FACTORY_INJECTION_TOKEN = new Injectio
 export class TokenOptionFieldComponentFactoryRegistry {
     private _tokenOptionFieldComponentFactoriesMap = new Map<string, TokenOptionFieldComponentFactory<TokenOption>>();
 
-    constructor(
-        @Optional()
-        @Inject(TOKEN_OPTION_FIELD_COMPONENT_FACTORY_INJECTION_TOKEN)
-        tokenOptionFieldComponentFactories?: TokenOptionFieldComponentFactory<TokenOption>[]
-    ) {
+    constructor() {
+        const tokenOptionFieldComponentFactories = inject(TOKEN_OPTION_FIELD_COMPONENT_FACTORY_INJECTION_TOKEN, {
+            optional: true
+        });
+
         if (tokenOptionFieldComponentFactories)
             tokenOptionFieldComponentFactories.forEach((factory) => {
                 this._tokenOptionFieldComponentFactoriesMap.set(factory.type, factory);

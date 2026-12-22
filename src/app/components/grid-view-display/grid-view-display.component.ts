@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, output } from '@angular/core';
 import type {
     ColDef,
     DisplayedColumnsChangedEvent,
@@ -8,7 +8,9 @@ import type {
     ValueFormatterParams
 } from 'ag-grid-community';
 import type { GridViewData, GridViewDataPoint } from 'app/token-options/mixins/grid-view-data-source-mixin';
-import { format } from 'date-fns';
+import { readableDate } from 'app/utils/readableDateFormat';
+
+import { AgGridAngular } from 'ag-grid-angular';
 
 type AGGridDataSource = {
     [key in string]: GridViewDataPoint['value'];
@@ -17,12 +19,13 @@ type AGGridDataSource = {
 @Component({
     selector: 'app-grid-view-display',
     templateUrl: './grid-view-display.component.html',
-    styleUrls: ['./grid-view-display.component.sass']
+    styleUrls: ['./grid-view-display.component.sass'],
+    imports: [AgGridAngular]
 })
 export class GridViewDisplayComponent {
     gridViewColDef?: ColDef<AGGridDataSource, GridViewDataPoint['value']>[];
     gridViewData?: AGGridDataSource[];
-    @Output() columnChange = new EventEmitter<DisplayedColumnsChangedEvent>();
+    readonly columnChange = output<DisplayedColumnsChangedEvent>();
 
     @Input() set data(data: [GridViewData[], string[]] | undefined) {
         this.gridViewColDef = undefined;
@@ -101,7 +104,7 @@ export class GridViewDisplayComponent {
                     colDef.cellDataType = 'date';
                     colDef.valueFormatter = (
                         params: ValueFormatterParams<AGGridDataSource, GridViewDataPoint['value']>
-                    ) => (params.value instanceof Date ? format(params.value, 'MMM dd, yyyy HH:mm:ss') : '');
+                    ) => (params.value instanceof Date ? readableDate(params.value) : '');
                     break;
                 }
                 case 'boolean': {
