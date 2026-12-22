@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Input, type OnDestroy } from '@angular/core';
+import { Component, EventEmitter, Input, type OnDestroy, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ErrorSerializer } from 'app/utils/error-serializer';
 import { BaseFormField, type ObservableFormField } from 'app/utils/form-field/form-field';
@@ -6,6 +6,13 @@ import type { FormFieldCopyPasteHandler } from 'app/utils/form-field/form-field-
 import { isEqual } from 'lodash';
 import { filter, firstValueFrom, type Observable, Subject, takeUntil } from 'rxjs';
 import { v4 } from 'uuid';
+import { MatFormField, MatSelect, MatOption, MatOptgroup } from '@angular/material/select';
+import { FormsModule } from '@angular/forms';
+
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatDivider } from '@angular/material/divider';
+import { MatSelectSearchComponent } from 'ngx-mat-select-search';
 
 export type LazyLoadData<T> = {
     data: T | undefined;
@@ -15,7 +22,18 @@ export type LazyLoadData<T> = {
 @Component({
     selector: 'app-lazy-single-selection-field',
     templateUrl: './lazy-single-selection-field.component.html',
-    styleUrls: ['./single-selection-field.component.sass']
+    styleUrls: ['./single-selection-field.component.sass'],
+    imports: [
+        MatFormField,
+        MatSelect,
+        FormsModule,
+        MatIconButton,
+        MatIcon,
+        MatDivider,
+        MatOption,
+        MatSelectSearchComponent,
+        MatOptgroup
+    ]
 })
 export class LazySingleSelectionFieldComponent<T>
     extends BaseFormField<
@@ -25,6 +43,8 @@ export class LazySingleSelectionFieldComponent<T>
     >
     implements OnDestroy, ObservableFormField<LazyLoadData<T>>
 {
+    private snackBar = inject<MatSnackBar>(MatSnackBar);
+
     @Input() optionRenderer: (value: T) => string = (v) => (v as object).toString();
     @Input() isEqual: (a: T, b: T) => boolean = isEqual;
     @Input() allowUnselect = false;
@@ -49,10 +69,6 @@ export class LazySingleSelectionFieldComponent<T>
     private optionFactory?: () => Promise<T[]>;
 
     _onDestroy$ = new EventEmitter<void>();
-
-    constructor(@Inject(MatSnackBar) private snackBar: MatSnackBar) {
-        super();
-    }
 
     public get isProcessing(): boolean {
         return this.srcValueTaskCnt != 0;

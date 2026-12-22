@@ -1,2 +1,4 @@
-<ng-container #container></ng-container>
-<p *ngIf="errorMessage">{{ errorMessage }}</p>
+<ng-container #container />
+@if (errorMessage) {
+<p>{{ errorMessage }}</p>
+}

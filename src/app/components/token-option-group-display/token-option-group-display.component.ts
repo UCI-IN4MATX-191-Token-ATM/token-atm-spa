@@ -1,4 +1,4 @@
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { ModalManagerService } from 'app/services/modal-manager.service';
 import { TokenATMConfigurationManagerService } from 'app/services/token-atm-configuration-manager.service';
@@ -7,22 +7,32 @@ import { CreateTokenOptionModalComponent } from '../create-token-option-modal/cr
 import { TokenOptionGroupManagementComponent } from '../token-option-group-management/token-option-group-management.component';
 import { ExportRequestModalComponent } from '../export-request-modal/export-request-modal.component';
 
+import { BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective } from 'ngx-bootstrap/dropdown';
+import { CollapseDirective } from 'ngx-bootstrap/collapse';
+import { TokenOptionDisplayComponent } from '../token-option-display/token-option-display.component';
+
 @Component({
     selector: 'app-token-option-group-display',
     templateUrl: './token-option-group-display.component.html',
-    styleUrls: ['./token-option-group-display.component.sass']
+    styleUrls: ['./token-option-group-display.component.sass'],
+    imports: [
+        BsDropdownDirective,
+        BsDropdownToggleDirective,
+        BsDropdownMenuDirective,
+        CollapseDirective,
+        TokenOptionDisplayComponent
+    ]
 })
 export class TokenOptionGroupDisplayComponent {
+    private modalService = inject<BsModalService>(BsModalService);
+    private modalManagerService = inject<ModalManagerService>(ModalManagerService);
+    private configurationManagerService = inject<TokenATMConfigurationManagerService>(
+        TokenATMConfigurationManagerService
+    );
+
     @Input() group?: TokenOptionGroup;
     isCollapsed = false;
     hovering = false;
-
-    constructor(
-        @Inject(BsModalService) private modalService: BsModalService,
-        @Inject(ModalManagerService) private modalManagerService: ModalManagerService,
-        @Inject(TokenATMConfigurationManagerService)
-        private configurationManagerService: TokenATMConfigurationManagerService
-    ) {}
 
     onEditGroup(): void {
         if (!this.group) return;

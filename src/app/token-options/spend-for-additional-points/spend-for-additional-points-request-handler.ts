@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { RequestHandler } from '../request-handler';
 import type { SpendForAdditionalPointsTokenOption } from 'app/token-options/spend-for-additional-points/spend-for-additional-points-token-option';
 import { CanvasService } from 'app/services/canvas.service';
@@ -19,9 +19,8 @@ export class SpendForAdditionalPointsRequestHandler extends RequestHandler<
     SpendForAdditionalPointsTokenOption,
     SpendForAdditionalPointsRequest
 > {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {
-        super();
-    }
+    private canvasService = inject<CanvasService>(CanvasService);
+
     public async handle(
         configuration: TokenATMConfiguration,
         studentRecord: StudentRecord,

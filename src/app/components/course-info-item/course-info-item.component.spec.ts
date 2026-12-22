@@ -9,7 +9,7 @@ describe('CourseInfoItemComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [CourseInfoItemComponent],
+            imports: [CourseInfoItemComponent],
             providers: [{ provide: AxiosService, useFactory: AxiosServiceFactory.getAxiosService }]
         }).compileComponents();
 

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import type { TokenATMCredentials } from 'app/data/token-atm-credentials';
 import { CryptoHelper } from 'app/utils/crypto-helper';
+import { TypedArrayHelper } from 'app/utils/typed-array-helper';
 import { Base64 } from 'js-base64';
 
 @Injectable({
@@ -43,7 +44,10 @@ export class StorageManagerService {
         );
         this.#storageKey = await window.crypto.subtle.importKey(
             'raw',
-            await CryptoHelper.decryptAESRawWithIV(key, Base64.toUint8Array(this.getStoredItem('storage_key'))),
+            await CryptoHelper.decryptAESRawWithIV(
+                key,
+                TypedArrayHelper.Base64toUint8Array(this.getStoredItem('storage_key'))
+            ),
             {
                 name: 'AES-GCM'
             },
@@ -62,7 +66,10 @@ export class StorageManagerService {
     private async loadStorage(key: CryptoKey): Promise<void> {
         const oldKey = await window.crypto.subtle.importKey(
             'raw',
-            await CryptoHelper.decryptAESRawWithIV(key, Base64.toUint8Array(this.getStoredItem('storage_key'))),
+            await CryptoHelper.decryptAESRawWithIV(
+                key,
+                TypedArrayHelper.Base64toUint8Array(this.getStoredItem('storage_key'))
+            ),
             {
                 name: 'AES-GCM'
             },
@@ -74,7 +81,7 @@ export class StorageManagerService {
             this.#storage.clear();
         } else {
             this.#storage = new Map<string, string>(
-                JSON.parse(await CryptoHelper.decryptAESWithIV(oldKey, Base64.toUint8Array(storedData)))
+                JSON.parse(await CryptoHelper.decryptAESWithIV(oldKey, TypedArrayHelper.Base64toUint8Array(storedData)))
             );
         }
         await this.initStorageKey(key);

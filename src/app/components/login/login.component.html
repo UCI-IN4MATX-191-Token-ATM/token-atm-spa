@@ -5,20 +5,20 @@
         <form>
             <div>
                 <h4>Canvas Credentials</h4>
-                <ng-container *ngFor="let credentialID of getCredentialIDList()">
-                    <app-form-item
-                        [info]="getCredentialsFormItemInfoMap()[credentialID]"
-                        [(data)]="credentials.canvas[credentialID]"
-                        [disabled]="isProcessing"
-                    ></app-form-item>
-                </ng-container>
+                @for (credentialID of getCredentialIDList(); track $index) {
+                <app-form-item
+                    [info]="getCredentialsFormItemInfoMap()[credentialID]"
+                    [(data)]="credentials.canvas[credentialID]"
+                    [disabled]="isProcessing"
+                />
+                }
             </div>
             <div>
                 <h4>Optional Credentials</h4>
                 <div class="d-flex align-items-center justify-content-center flex-wrap">
+                    @for (credential of optionalCredentials; track $index) {
                     <button
                         class="btn btn-outline-dark m-2 d-flex align-items-center"
-                        *ngFor="let credential of optionalCredentials"
                         (click)="onConfigureCredential(credential[0])"
                         [disabled]="isProcessing"
                     >
@@ -30,6 +30,7 @@
                             class="bi"
                         ></i>
                     </button>
+                    }
                 </div>
             </div>
             <div class="d-flex justify-content-center">
@@ -59,13 +60,11 @@
     </div>
     <div class="modal-body">
         <form>
-            <app-form-item
-                [info]="getPasswordFormItemInfo()"
-                [(data)]="password"
-                [disabled]="isProcessing"
-            ></app-form-item>
+            <app-form-item [info]="getPasswordFormItemInfo()" [(data)]="password" [disabled]="isProcessing" />
         </form>
-        <p *ngIf="loadCredentialErrorMessage" class="text-danger">{{ loadCredentialErrorMessage }}</p>
+        @if (loadCredentialErrorMessage) {
+        <p class="text-danger">{{ loadCredentialErrorMessage }}</p>
+        }
     </div>
     <div class="modal-footer">
         <div class="d-flex flex-grow-1 flex-wrap align-items-center justify-content-center">
@@ -105,12 +104,14 @@
         <h4 class="modal-title" id="modal-basic-title">Save Credentials</h4>
     </div>
     <div class="modal-body">
-        <p *ngIf="hasExistingCredentials()" class="text-danger">
+        @if (hasExistingCredentials()) {
+        <p class="text-danger">
             Warning: Some credentials have already been saved. Saving new credentials will overwrite the previously
             saved credentials.
         </p>
+        }
         <form>
-            <app-form-item [info]="getPasswordFormItemInfo()" [(data)]="password"></app-form-item>
+            <app-form-item [info]="getPasswordFormItemInfo()" [(data)]="password" />
         </form>
     </div>
     <div class="modal-footer">

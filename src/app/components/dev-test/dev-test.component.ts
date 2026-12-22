@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import type { Course } from 'app/data/course';
 import { TokenOptionGroup } from 'app/data/token-option-group';
 import { CanvasService } from 'app/services/canvas.service';
@@ -14,13 +14,21 @@ import { QualtricsService } from 'app/services/qualtrics.service';
 import formatInTimeZone from 'date-fns-tz/formatInTimeZone';
 import { DataConversionHelper } from 'app/utils/data-conversion-helper';
 import type { Student } from 'app/data/student';
+import { CenterDirective } from '../../directives/center.directive';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-dev-test',
     templateUrl: './dev-test.component.html',
-    styleUrls: ['./dev-test.component.sass']
+    styleUrls: ['./dev-test.component.sass'],
+    imports: [CenterDirective, FormsModule]
 })
 export class DevTestComponent {
+    private manager = inject<TokenATMConfigurationManagerService>(TokenATMConfigurationManagerService);
+    private canvasService = inject<CanvasService>(CanvasService);
+    private tokenOptionResolverRegistry = inject<TokenOptionResolverRegistry>(TokenOptionResolverRegistry);
+    private qualtricsService = inject<QualtricsService>(QualtricsService);
+
     course?: Course;
     qualtricsSurveyId = 'SV_560f6LnM1eF0VdI';
     qualtricsFieldName = 'Email';
@@ -28,13 +36,6 @@ export class DevTestComponent {
     private testPageId?: string;
     testPageName = 'Token ATM Configuration';
     testAssignmentName = 'Token ATM Log';
-
-    constructor(
-        @Inject(TokenATMConfigurationManagerService) private manager: TokenATMConfigurationManagerService,
-        @Inject(CanvasService) private canvasService: CanvasService,
-        @Inject(TokenOptionResolverRegistry) private tokenOptionResolverRegistry: TokenOptionResolverRegistry,
-        @Inject(QualtricsService) private qualtricsService: QualtricsService
-    ) {}
 
     async configureCourse(course: Course): Promise<void> {
         this.course = course;

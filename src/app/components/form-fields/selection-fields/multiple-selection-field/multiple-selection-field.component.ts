@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Input, type OnDestroy } from '@angular/core';
+import { Component, EventEmitter, Input, type OnDestroy, inject } from '@angular/core';
 import type { MatOption, MatOptionSelectionChange } from '@angular/material/core';
 import { ErrorSerializer } from 'app/utils/error-serializer';
 import { BaseFormField } from 'app/utils/form-field/form-field';
@@ -8,16 +8,38 @@ import { isEqual } from 'lodash';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { filter, firstValueFrom, takeUntil } from 'rxjs';
 import { v4 } from 'uuid';
+import { MatFormField, MatSelect, MatOption as MatOption_1, MatOptgroup } from '@angular/material/select';
+import { FormsModule } from '@angular/forms';
+
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatDivider } from '@angular/material/divider';
+import { MatSelectSearchComponent } from 'ngx-mat-select-search';
 
 @Component({
     selector: 'app-multiple-selection-field',
     templateUrl: './multiple-selection-field.component.html',
-    styleUrls: ['./multiple-selection-field.component.sass']
+    styleUrls: ['./multiple-selection-field.component.sass'],
+    imports: [
+        MatFormField,
+        MatSelect,
+        FormsModule,
+        MatSlideToggle,
+        MatIconButton,
+        MatIcon,
+        MatDivider,
+        MatOption_1,
+        MatSelectSearchComponent,
+        MatOptgroup
+    ]
 })
 export class MultipleSelectionFieldComponent<T>
     extends BaseFormField<[T[], () => Promise<T[]>], T[], [T[], MultipleSelectionFieldComponent<T>]>
     implements OnDestroy
 {
+    private snackBar = inject<MatSnackBar>(MatSnackBar);
+
     @Input() optionRenderer: (value: T) => string = (v) => (v as object).toString();
     @Input() isEqual: (a: T, b: T) => boolean = isEqual;
     @Input() allowShowSelected = true;
@@ -46,10 +68,6 @@ export class MultipleSelectionFieldComponent<T>
     isInvalidOptionValidationOutdated = false;
 
     _onDestroy$ = new EventEmitter<void>();
-
-    constructor(@Inject(MatSnackBar) private snackBar: MatSnackBar) {
-        super();
-    }
 
     public get isProcessing(): boolean {
         return this.srcValueTaskCnt != 0;

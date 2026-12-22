@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import type { ProcessedRequest } from 'app/data/processed-request';
 import type { Student } from 'app/data/student';
 import { StudentRecord } from 'app/data/student-record';
@@ -12,9 +12,9 @@ import { actionNeededTemplate } from 'app/utils/string-templates';
     providedIn: 'root'
 })
 export class StudentRecordManagerService {
-    public static PROMPT = 'Please ignore the characters below:\n';
+    private canvasService = inject<CanvasService>(CanvasService);
 
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {}
+    public static PROMPT = 'Please ignore the characters below:\n';
 
     private async writeStudentRecordToCanvas(
         configuration: TokenATMConfiguration,

@@ -11,46 +11,45 @@
     </button>
 </div>
 <div class="modal-body message">
-    <ng-container *ngIf="configuration">
-        <select class="form-select m-2" [(ngModel)]="selectedOperation">
-            <option *ngFor="let operation of moveOperations | keyvalue" [ngValue]="operation.value">
-                {{ operation.value }}
-            </option>
-        </select>
-        <select class="form-select m-2" [ngModel]="selectedGroup" (ngModelChange)="onSelectTokenOptionGroup($event)">
-            <option
-                *ngFor="let group of configuration.tokenOptionGroups"
-                [ngValue]="group"
-                [disabled]="group !== srcOption?.group && group.isFull"
-                [attr.title]="
-                    group !== srcOption?.group && group.isFull
-                        ? 'This token option group is full (there cannot be more than ' +
-                          tokenOptionGroupMaxSize.toString() +
-                          ' token options in a group)'
-                        : undefined
-                "
-            >
-                {{ group.name }}
-            </option>
-        </select>
-        <ng-container *ngIf="validTokenOptions">
-            <select
-                class="form-select m-2"
-                *ngIf="validTokenOptions.length > 0; else noValidTokenOption"
-                [(ngModel)]="selectedOption"
-            >
-                <option *ngFor="let option of validTokenOptions" [ngValue]="option">
-                    {{ option.name }}
-                </option>
-            </select>
-            <ng-template #noValidTokenOption>
-                <p>
-                    There is no valid token option for the operation you are about to perform in the currently selected
-                    token option group.
-                </p>
-            </ng-template>
-        </ng-container>
-    </ng-container>
+    @if (configuration) {
+    <select class="form-select m-2" [(ngModel)]="selectedOperation">
+        @for (operation of moveOperations | keyvalue; track operation.key) {
+        <option [ngValue]="operation.value">
+            {{ operation.value }}
+        </option>
+        }
+    </select>
+    <select class="form-select m-2" [ngModel]="selectedGroup" (ngModelChange)="onSelectTokenOptionGroup($event)">
+        @for (group of configuration.tokenOptionGroups; track group.id) {
+        <option
+            [ngValue]="group"
+            [disabled]="group !== srcOption?.group && group.isFull"
+            [attr.title]="
+                group !== srcOption?.group && group.isFull
+                    ? 'This token option group is full (there cannot be more than ' +
+                      tokenOptionGroupMaxSize.toString() +
+                      ' token options in a group)'
+                    : undefined
+            "
+        >
+            {{ group.name }}
+        </option>
+        }
+    </select>
+    @if (validTokenOptions) { @if (validTokenOptions.length > 0) {
+    <select class="form-select m-2" [(ngModel)]="selectedOption">
+        @for (option of validTokenOptions; track option.id) {
+        <option [ngValue]="option">
+            {{ option.name }}
+        </option>
+        }
+    </select>
+    } @else {
+    <p>
+        There is no valid token option for the operation you are about to perform in the currently selected token option
+        group.
+    </p>
+    } } }
 </div>
 <div class="modal-footer">
     <button type="button" class="btn btn-outline-secondary me-4" [disabled]="isProcessing" (click)="onCancel()">

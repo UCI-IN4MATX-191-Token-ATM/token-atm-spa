@@ -1,6 +1,6 @@
 import type { SpendForAssignmentExtensionTokenOption } from 'app/token-options/spend-for-assignment-extension/spend-for-assignment-extension-token-option';
 import { RequestHandler } from '../request-handler';
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { CanvasService } from 'app/services/canvas.service';
 import type { TokenATMConfiguration } from 'app/data/token-atm-configuration';
 import { ProcessedRequest } from 'app/data/processed-request';
@@ -17,9 +17,7 @@ export class SpendForAssignmentExtensionRequestHandler extends RequestHandler<
     SpendForAssignmentExtensionTokenOption,
     SpendForAssignmentExtensionRequest
 > {
-    constructor(@Inject(CanvasService) private canvasService: CanvasService) {
-        super();
-    }
+    private canvasService = inject<CanvasService>(CanvasService);
 
     public async handle(
         configuration: TokenATMConfiguration,

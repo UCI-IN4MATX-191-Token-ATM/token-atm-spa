@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { type Course, CourseDef } from 'app/data/course';
 import { ModuleItemInfo } from 'app/data/module-item-info';
 import { QuizSubmission } from 'app/data/quiz-submission';
@@ -48,17 +48,16 @@ type StudentGradeInfo = {
     providedIn: 'root'
 })
 export class CanvasService {
+    private axiosService = inject<AxiosService>(AxiosService);
+    private exponentialBackoffExecutorService = inject<ExponentialBackoffExecutorService>(
+        ExponentialBackoffExecutorService
+    );
+
     private static ASSIGNMENT_OVERRIDE_MAX_SIZE = 35;
     private static RETRY_MSG = 'Fail to communicate with Canvas. Retrying...';
 
     #url?: string;
     #accessToken?: string;
-
-    constructor(
-        @Inject(AxiosService) private axiosService: AxiosService,
-        @Inject(ExponentialBackoffExecutorService)
-        private exponentialBackoffExecutorService: ExponentialBackoffExecutorService
-    ) {}
 
     public hasCredentialConfigured(): boolean {
         return this.#url != undefined && this.#accessToken != undefined;
