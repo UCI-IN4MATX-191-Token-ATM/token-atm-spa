@@ -25,6 +25,7 @@ jobs:
         env:
           cache-name: cache-node-modules
         with:
+          persist-credentials: false # prevents conflict with Pages Deploy
           # caching node_modules
           path: node_modules
           key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
