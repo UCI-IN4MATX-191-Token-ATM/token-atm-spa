@@ -1,13 +1,21 @@
 import { QuestionProService } from './question-pro.service';
-import { type AxiosService } from './axios.service';
+import { AxiosService } from './axios.service';
+import { TestBed } from '@angular/core/testing';
 
 describe('QuestionProService', () => {
     let service: QuestionProService;
-    let fakeAxiosService: jasmine.SpyObj<AxiosService>;
+    let axiosServiceSpy: jasmine.SpyObj<AxiosService>;
 
     beforeEach(async () => {
-        fakeAxiosService = jasmine.createSpyObj<AxiosService>('AxiosService', ['request']);
-        service = new QuestionProService(fakeAxiosService);
+        const spy = jasmine.createSpyObj<AxiosService>('AxiosService', ['request']);
+
+        TestBed.configureTestingModule({
+            // Provide both the service-to-test and its (spy) dependency
+            providers: [QuestionProService, { provide: AxiosService, useValue: spy }]
+        });
+
+        service = TestBed.inject(QuestionProService);
+        axiosServiceSpy = TestBed.inject(AxiosService) as jasmine.SpyObj<AxiosService>;
 
         // Configure Credentials
         await service.configureCredential({
@@ -19,12 +27,12 @@ describe('QuestionProService', () => {
 
     it('should be created', () => {
         expect(service).toBeTruthy();
-        expect(fakeAxiosService).toBeTruthy();
+        expect(axiosServiceSpy).toBeTruthy();
     });
 
     describe('Testing Survey Response Collection', () => {
         it('Non- 413 and 404 Errors are passed on', async () => {
-            fakeAxiosService.request.and.returnValue(Promise.reject(new Error('Some Random Error')));
+            axiosServiceSpy.request.and.returnValue(Promise.reject(new Error('Some Random Error')));
 
             await expectAsync(
                 service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
@@ -37,12 +45,12 @@ describe('QuestionProService', () => {
                 response: { status: 404 }
             };
 
-            fakeAxiosService.request.and.returnValue(Promise.reject(http_404));
+            axiosServiceSpy.request.and.returnValue(Promise.reject(http_404));
 
             await expectAsync(
                 service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
             ).not.toBeRejectedWithError();
-            expect(fakeAxiosService.request).toHaveBeenCalledTimes(1);
+            expect(axiosServiceSpy.request).toHaveBeenCalledTimes(1);
         });
 
         describe('413 Response Errors', () => {
@@ -52,16 +60,16 @@ describe('QuestionProService', () => {
             };
             const MAX_ATTEMPTS = 3;
             it('Reaching upper bound of retries throws error', async () => {
-                fakeAxiosService.request.and.returnValue(Promise.reject(http_413));
+                axiosServiceSpy.request.and.returnValue(Promise.reject(http_413));
 
                 await expectAsync(
                     service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
                 ).toBeRejectedWithError();
-                expect(fakeAxiosService.request).toHaveBeenCalledTimes(MAX_ATTEMPTS);
+                expect(axiosServiceSpy.request).toHaveBeenCalledTimes(MAX_ATTEMPTS);
             });
 
             it('Single retry defaults to halving page size', async () => {
-                fakeAxiosService.request.and.returnValues(
+                axiosServiceSpy.request.and.returnValues(
                     Promise.reject(http_413),
                     Promise.resolve({ data: { response: [''] } })
                 );
@@ -69,12 +77,12 @@ describe('QuestionProService', () => {
                 await expectAsync(
                     service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
                 ).toBeResolved();
-                expect(fakeAxiosService.request).toHaveBeenCalledTimes(2);
-                expect(fakeAxiosService.request.calls.mostRecent().args[0].params.perPage).toBe(500);
+                expect(axiosServiceSpy.request).toHaveBeenCalledTimes(2);
+                expect(axiosServiceSpy.request.calls.mostRecent().args[0].params.perPage).toBe(500);
             });
 
             it('Double retry defaults to quartering page size', async () => {
-                fakeAxiosService.request.and.returnValues(
+                axiosServiceSpy.request.and.returnValues(
                     Promise.reject(http_413),
                     Promise.reject(http_413),
                     Promise.resolve({ data: { response: ['', ''] } })
@@ -83,8 +91,8 @@ describe('QuestionProService', () => {
                 await expectAsync(
                     service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
                 ).toBeResolved();
-                expect(fakeAxiosService.request).toHaveBeenCalledTimes(3);
-                expect(fakeAxiosService.request.calls.mostRecent().args[0].params.perPage).toBe(250);
+                expect(axiosServiceSpy.request).toHaveBeenCalledTimes(3);
+                expect(axiosServiceSpy.request.calls.mostRecent().args[0].params.perPage).toBe(250);
             });
 
             const message_413 = (message: string): typeof http_413 => {
@@ -93,7 +101,7 @@ describe('QuestionProService', () => {
                 return result;
             };
             it('Retry page size with largest suggested number', async () => {
-                fakeAxiosService.request.and.returnValues(
+                axiosServiceSpy.request.and.returnValues(
                     Promise.reject(message_413('1, 5, text text, 80.00, 100, text 750.1')),
                     Promise.resolve({ data: { response: [''] } })
                 );
@@ -101,12 +109,12 @@ describe('QuestionProService', () => {
                 await expectAsync(
                     service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
                 ).toBeResolved();
-                expect(fakeAxiosService.request).toHaveBeenCalledTimes(2);
-                expect(fakeAxiosService.request.calls.mostRecent().args[0].params.perPage).toBe(750);
+                expect(axiosServiceSpy.request).toHaveBeenCalledTimes(2);
+                expect(axiosServiceSpy.request.calls.mostRecent().args[0].params.perPage).toBe(750);
             });
 
             it('Retry page size is constrained by previous sizes', async () => {
-                fakeAxiosService.request.and.returnValues(
+                axiosServiceSpy.request.and.returnValues(
                     Promise.reject(http_413),
                     Promise.reject(message_413('1, 5, text text, 80.00, 100, text 750.1')),
                     Promise.resolve({ data: { response: [''] } })
@@ -115,12 +123,12 @@ describe('QuestionProService', () => {
                 await expectAsync(
                     service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
                 ).toBeResolved();
-                expect(fakeAxiosService.request).toHaveBeenCalledTimes(3);
-                expect(fakeAxiosService.request.calls.mostRecent().args[0].params.perPage).toBe(100);
+                expect(axiosServiceSpy.request).toHaveBeenCalledTimes(3);
+                expect(axiosServiceSpy.request.calls.mostRecent().args[0].params.perPage).toBe(100);
             });
 
             it('Retry page size won’t except 0 as a suggestion', async () => {
-                fakeAxiosService.request.and.returnValues(
+                axiosServiceSpy.request.and.returnValues(
                     Promise.reject(http_413),
                     Promise.reject(message_413('0, 0000, 0000, 0000000')),
                     Promise.resolve({ data: { response: [''] } })
@@ -129,15 +137,12 @@ describe('QuestionProService', () => {
                 await expectAsync(
                     service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
                 ).toBeResolved();
-                expect(fakeAxiosService.request).toHaveBeenCalledTimes(3);
-                expect(fakeAxiosService.request.calls.mostRecent().args[0].params.perPage).toBe(250);
+                expect(axiosServiceSpy.request).toHaveBeenCalledTimes(3);
+                expect(axiosServiceSpy.request.calls.mostRecent().args[0].params.perPage).toBe(250);
             });
 
             it('Error after a 413 is noted', async () => {
-                fakeAxiosService.request.and.returnValues(
-                    Promise.reject(http_413),
-                    Promise.reject('Some Random Error')
-                );
+                axiosServiceSpy.request.and.returnValues(Promise.reject(http_413), Promise.reject('Some Random Error'));
 
                 await expectAsync(
                     service.checkParticipation('1', { type: 'customVariable', variableName: 'custom4' }, '1')
@@ -151,7 +156,7 @@ describe('QuestionProService', () => {
                 const mes1 = '1, 5, text text, 80.00, 100, text 750.1';
                 const mes3 = 'Non-Digit containing message';
                 const pageMes = 'QuestionPro Page Size Too Large';
-                fakeAxiosService.request.and.returnValues(
+                axiosServiceSpy.request.and.returnValues(
                     Promise.reject(message_413(mes1)), // Returned after Page Size: 1000
                     Promise.reject(http_413), // Returned after Page Size: 750
                     Promise.reject(message_413(mes3)) // Returned after Page Size 375
@@ -183,8 +188,8 @@ describe('QuestionProService', () => {
                 );
 
                 // Axios Service Request Double Check
-                expect(fakeAxiosService.request).toHaveBeenCalledTimes(3);
-                expect(fakeAxiosService.request.calls.mostRecent().args[0].params.perPage).toBe(375);
+                expect(axiosServiceSpy.request).toHaveBeenCalledTimes(3);
+                expect(axiosServiceSpy.request.calls.mostRecent().args[0].params.perPage).toBe(375);
             });
         });
     });

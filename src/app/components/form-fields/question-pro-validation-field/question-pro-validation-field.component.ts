@@ -1,16 +1,17 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import type { QuestionProCredential } from 'app/credential-handlers/question-pro-credential-handler';
 import { QuestionProService } from 'app/services/question-pro.service';
 import { ErrorSerializer } from 'app/utils/error-serializer';
 import type { ExtractDest, ExtractSrc, ExtractVP, FormField } from 'app/utils/form-field/form-field';
 import type { FormFieldWrapper } from 'app/utils/form-field/form-field-wrapper';
 import { ForwardFormField } from 'app/utils/form-field/forward-form-field';
-import { format } from 'date-fns';
+import { readableDate } from 'app/utils/readableDateFormat';
 
 @Component({
     selector: 'app-question-pro-validation-field',
     templateUrl: './question-pro-validation-field.component.html',
-    styleUrls: ['./question-pro-validation-field.component.sass']
+    styleUrls: ['./question-pro-validation-field.component.sass'],
+    imports: []
 })
 export class QuestionProValidationFieldComponent<
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -19,10 +20,12 @@ export class QuestionProValidationFieldComponent<
     extends ForwardFormField<F>
     implements FormFieldWrapper<F, ExtractSrc<F>, ExtractDest<F>, ExtractVP<F>>
 {
+    private questionProService = inject(QuestionProService);
+
     isProcessing = false;
     message?: string = undefined;
 
-    constructor(@Inject(QuestionProService) private questionProService: QuestionProService) {
+    constructor() {
         super();
     }
 
@@ -36,14 +39,10 @@ export class QuestionProValidationFieldComponent<
         this.message = undefined;
         const result = await this.questionProService.validateCredential(await this.forwardedTo.destValue);
         if (result === undefined) {
-            this.message = `QuestionPro credential has been validated successfully at ${format(
-                new Date(),
-                'MMM dd, yyyy HH:mm:ss'
-            )}!`;
+            this.message = `QuestionPro credential has been validated successfully at ${readableDate(new Date())}!`;
         } else {
-            this.message = `QuestionPro credential validation failed at ${format(
-                new Date(),
-                'MMM dd, yyyy HH:mm:ss'
+            this.message = `QuestionPro credential validation failed at ${readableDate(
+                new Date()
             )}: ${ErrorSerializer.serialize(result)}`;
         }
         this.isProcessing = false;

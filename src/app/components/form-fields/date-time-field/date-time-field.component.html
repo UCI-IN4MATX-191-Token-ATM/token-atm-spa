@@ -22,9 +22,12 @@
                 [arrowkeys]="false"
                 [mousewheel]="false"
                 (isValid)="validTimeChange($event)"
-            ></timepicker>
+            />
         </div>
     </div>
-    <p class="mx-3 mt-1" *ngIf="courseTime">{{ courseTime }}</p>
-    <p *ngIf="errorMessage" class="text-danger">{{ errorMessage }}</p>
+    @if (courseTime) {
+    <p class="mx-3 mt-1">{{ courseTime }}</p>
+    } @if (errorMessage) {
+    <p class="text-danger">{{ errorMessage }}</p>
+    }
 </div>

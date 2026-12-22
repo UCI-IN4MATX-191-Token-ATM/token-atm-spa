@@ -1,11 +1,10 @@
 import {
     type EnvironmentInjector,
-    Inject,
     Injectable,
     InjectionToken,
-    Optional,
     type Type,
-    type ViewContainerRef
+    type ViewContainerRef,
+    inject
 } from '@angular/core';
 import type { FormField } from 'app/utils/form-field/form-field';
 import type { TokenATMCredentials } from 'app/data/token-atm-credentials';
@@ -63,12 +62,13 @@ export function RequireCredentials(credentials: string | string[]) {
     providedIn: 'root'
 })
 export class CredentialManagerService {
+    private canvasService = inject<CanvasService>(CanvasService);
+
     private _credentialHandlers = new Map<string, CredentialHandler<object>>();
 
-    constructor(
-        @Optional() @Inject(CREDENTIAL_HANDLER_INJECT_TOKEN) credentialHandlers: CredentialHandler<object>[],
-        @Inject(CanvasService) private canvasService: CanvasService
-    ) {
+    constructor() {
+        const credentialHandlers = inject(CREDENTIAL_HANDLER_INJECT_TOKEN, { optional: true });
+
         if (credentialHandlers)
             credentialHandlers.forEach((handler) => this._credentialHandlers.set(handler.key, handler));
     }

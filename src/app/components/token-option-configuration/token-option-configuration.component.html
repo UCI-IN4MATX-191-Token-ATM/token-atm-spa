@@ -1,55 +1,51 @@
-<div *ngIf="!configuration; else tokenOptionPanel" appCenter>
-    <app-canvas-loading-toast></app-canvas-loading-toast>
+@if (!configuration) {
+<div appCenter>
+    <app-canvas-loading-toast />
 </div>
-<ng-template #tokenOptionPanel>
-    <ng-container *ngIf="configuration">
-        <div *ngIf="!isGridView; else gridView" class="container mt-3">
-            <div class="row mb-2">
-                <div class="col-auto btn-group me-auto">
-                    <button type="button" class="btn btn-outline-primary" (click)="onSwitchToGridView()">
-                        Switch to Grid View
-                    </button>
-                    <button type="button" class="btn btn-outline-primary" (click)="onOpenGridViewInNewWindow()">
-                        Open Grid View in New Window
-                    </button>
-                    <button type="button" class="btn btn-outline-primary" (click)="onConfigureGridView()">
-                        <i class="bi bi-gear-fill"></i>
-                    </button>
-                </div>
-                <button class="col-auto btn btn-outline-primary mx-2" (click)="onExportProcessedRequests()">
-                    Export Processed Requests
-                </button>
-                <button class="col-auto btn btn-outline-success" (click)="onCreateTokenOptionGroup()">
-                    New Token Option Group
-                </button>
-            </div>
-            <div *ngFor="let group of configuration.tokenOptionGroups" class="mb-5">
-                <app-token-option-group-display [group]="group"></app-token-option-group-display>
-            </div>
+} @else { @if (!isGridView) {
+<div class="container mt-3">
+    <div class="row mb-2">
+        <div class="col-auto btn-group me-auto">
+            <button type="button" class="btn btn-outline-primary" (click)="onSwitchToGridView()">
+                Switch to Grid View
+            </button>
+            <button type="button" class="btn btn-outline-primary" (click)="onOpenGridViewInNewWindow()">
+                Open Grid View in New Window
+            </button>
+            <button type="button" class="btn btn-outline-primary" (click)="onConfigureGridView()">
+                <i class="bi bi-gear-fill"></i>
+            </button>
         </div>
-        <ng-template #gridView>
-            <div class="d-flex flex-column vh-100">
-                <div class="row justify-content-around m-2">
-                    <button class="col-5 btn btn-outline-secondary" (click)="onSwitchToDefaultView()">
-                        Switch Back To Token Options
-                    </button>
-                    <button
-                        class="col-5 btn btn-outline-primary"
-                        [disabled]="isProcessing"
-                        (click)="onSaveCurColumnPreferences()"
-                    >
-                        Save Current Column Preferences
-                    </button>
-                </div>
-                <app-grid-view-display
-                    class="flex-grow-1 overflow-auto"
-                    [data]="gridViewData"
-                    (columnChange)="onColumnChange($event)"
-                ></app-grid-view-display>
-            </div>
-        </ng-template>
-    </ng-container>
-</ng-template>
+        <button class="col-auto btn btn-outline-primary mx-2" (click)="onExportProcessedRequests()">
+            Export Processed Requests
+        </button>
+        <button class="col-auto btn btn-outline-success" (click)="onCreateTokenOptionGroup()">
+            New Token Option Group
+        </button>
+    </div>
+    @for (group of configuration.tokenOptionGroups; track group.id) {
+    <div class="mb-5">
+        <app-token-option-group-display [group]="group" />
+    </div>
+    }
+</div>
+} @else {
+<div class="d-flex flex-column vh-100">
+    <div class="row justify-content-around m-2">
+        <button class="col-5 btn btn-outline-secondary" (click)="onSwitchToDefaultView()">
+            Switch Back To Token Options
+        </button>
+        <button class="col-5 btn btn-outline-primary" [disabled]="isProcessing" (click)="onSaveCurColumnPreferences()">
+            Save Current Column Preferences
+        </button>
+    </div>
+    <app-grid-view-display
+        class="flex-grow-1 overflow-auto"
+        [data]="gridViewData"
+        (columnChange)="onColumnChange($event)"
+    />
+</div>
+} }
 
 <ng-template #configureGridViewModal>
     <div class="modal-header">
@@ -74,10 +70,12 @@
         </div>
     </div>
     <div class="modal-body">
-        <p *ngIf="!canSaveGridViewPreferences" class="text-danger mx-auto my-2">
+        @if (!canSaveGridViewPreferences) {
+        <p class="text-danger mx-auto my-2">
             You have not saved credentials with a password, so your column choices won't be preserved if you leave the
             "Token Options" page.
         </p>
+        }
         <div class="row mb-2">
             <div class="offset-1 col-4 d-flex justify-content-center align-items-center">
                 <button
@@ -102,7 +100,9 @@
                     [cdkDropListConnectedTo]="[availableList]"
                     (cdkDropListDropped)="drop($event)"
                 >
-                    <div class="example-box" *ngFor="let item of shownColumns" cdkDrag>{{ item }}</div>
+                    @for (item of shownColumns; track item) {
+                    <div class="example-box" cdkDrag>{{ item }}</div>
+                    }
                 </div>
             </div>
             <div class="offset-2 col-4 d-flex flex-column">
@@ -115,7 +115,9 @@
                     [cdkDropListConnectedTo]="[shownList]"
                     (cdkDropListDropped)="drop($event)"
                 >
-                    <div class="example-box" *ngFor="let item of availableColumns" cdkDrag>{{ item }}</div>
+                    @for (item of availableColumns; track item) {
+                    <div class="example-box" cdkDrag>{{ item }}</div>
+                    }
                 </div>
             </div>
         </div>

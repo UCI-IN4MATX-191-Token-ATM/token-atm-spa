@@ -20,7 +20,7 @@ export class TokenATMConfiguration {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     private _tokenOptionResolver: (group: TokenOptionGroup, data: any) => TokenOption;
     #encryptionPassword: string;
-    #encryptionSalt: Uint8Array;
+    #encryptionSalt: Uint8Array<ArrayBuffer>;
     #encryptionKey?: CryptoKey;
 
     constructor(
@@ -35,7 +35,7 @@ export class TokenATMConfiguration {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         tokenOptionResolver: (group: TokenOptionGroup, data: any) => TokenOption,
         encryptionPassword: string,
-        encryptionSalt: Uint8Array
+        encryptionSalt: Uint8Array<ArrayBuffer>
     ) {
         this._course = course;
         this._logAssignmentId = logAssignmentId;
@@ -182,7 +182,7 @@ export class TokenATMConfiguration {
         if (this.#encryptionKey == undefined) await this.#generateKey();
         if (this.#encryptionKey == undefined) throw new Error('AES encryption key generation failed');
         const [iv, data] = TypedArrayHelper.splitUint8Array(
-            Base64.toUint8Array(encryptedData),
+            TypedArrayHelper.Base64toUint8Array(encryptedData),
             CryptoHelper.AES_IV_LENGTH
         );
         return decompress(JSON.parse(await CryptoHelper.decryptAES(this.#encryptionKey, data, iv)));
@@ -221,7 +221,7 @@ export class TokenATMConfiguration {
             [],
             tokenOptionResolver,
             secureConfig['password'],
-            Base64.toUint8Array(secureConfig['salt'])
+            TypedArrayHelper.Base64toUint8Array(secureConfig['salt'])
         );
         configuration.tokenOptionGroups = data['token_option_groups'].map((entry) =>
             TokenOptionGroup.deserialize(configuration, entry)
